@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b4bd8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Self Study Library Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+// Dynamic PWA Manifest so Android installs it as a standalone App
+(function(){
+  var svgIcon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#3b4bd8"/><text x="96" y="122" font-size="95" text-anchor="middle" fill="#ffffff">🏛️</text></svg>';
+  var iconUrl='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svgIcon)));
+  var manifest={
+    name:"Self Study Library Pro",
+    short_name:"Study Library",
+    start_url:location.href,
+    display:"standalone",
+    background_color:"#eef1f7",
+    theme_color:"#3b4bd8",
+    icons:[{src:iconUrl,sizes:"192x192",type:"image/svg+xml"},{src:iconUrl,sizes:"512x512",type:"image/svg+xml"}]
+  };
+  var blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
+  var link=document.createElement('link');
+  link.rel='manifest';
+  link.href=URL.createObjectURL(blob);
+  document.head.appendChild(link);
+})();
+</script>
+<style>
+:root{--bg:#eef1f7;--card:#fff;--ink:#141a33;--mute:#5d6682;--line:#dde2ee;--acc:#3b4bd8;--acc-ink:#fff;--free:#dff5ec;--free-line:#38a169;--busy:#e2e8f0;--sel:#ffb703;--sel-ink:#141a33;--warn:#c2410c;--ok:#0f7b57;--alert-bg:#fef3c7;--alert-ink:#92400e;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1426;--card:#171d35;--ink:#eef0fa;--mute:#9aa3c2;--line:#262e4d;--acc:#8d9bff;--acc-ink:#0f1426;--free:#173a31;--free-line:#2f8a6c;--busy:#2a3150;--sel:#ffc233;--warn:#fb923c;--ok:#4ade9f;--alert-bg:#382810;--alert-ink:#fcd34d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1426;--card:#171d35;--ink:#eef0fa;--mute:#9aa3c2;--line:#262e4d;--acc:#8d9bff;--acc-ink:#0f1426;--free:#173a31;--free-line:#2f8a6c;--busy:#2a3150;--sel:#ffc233;--warn:#fb923c;--ok:#4ade9f;--alert-bg:#382810;--alert-ink:#fcd34d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Manrope,system-ui,"Segoe UI",sans-serif;user-select:none}
+input,select{user-select:auto}
+#app{max-width:500px;margin:0 auto;padding:12px 14px 90px}
+h1{font-size:19px;font-weight:800;margin:0}
+h2{font-size:15px;font-weight:800;margin:0 0 8px}
+
+.hero-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:10px;background:var(--card)}
+.hero-img{width:100%;height:135px;object-fit:cover;display:block}
+.hero-default{width:100%;height:110px;background:linear-gradient(135deg,#3b4bd8 0%,#1e293b 100%);display:flex;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden}
+.brand-bar{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card)}
+.logo{width:48px;height:48px;border-radius:12px;object-fit:cover;background:var(--acc);color:var(--acc-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;flex:none;border:2px solid var(--card);margin-top:-26px;box-shadow:0 4px 10px rgba(0,0,0,0.15);position:relative;z-index:2}
+.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--busy);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:none;border:1.5px solid var(--acc)}
+
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:12px;gap:2px}
+.seg button{flex:1;border:0;background:none;color:var(--mute);font:600 12px Manrope,system-ui,sans-serif;padding:8px 3px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--acc);color:var(--acc-ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.mute{color:var(--mute);font-size:12.5px}
+.big{font-size:23px;font-weight:800;line-height:1.1}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--free);color:var(--ok);white-space:nowrap}
+.pill.due{background:rgba(194,65,12,.14);color:var(--warn)}
+.pill.job{background:rgba(59,75,216,.14);color:var(--acc)}
+.btn{border:0;background:var(--acc);color:var(--acc-ink);font:700 13.5px Manrope,system-ui,sans-serif;padding:9px 13px;border-radius:11px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.btn.alt{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.danger{background:transparent;color:var(--warn);border:1.5px solid var(--warn)}
+.btn.sm{padding:6px 10px;font-size:12px}
+.in{display:block;width:100%;margin:4px 0 11px;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:400 14.5px Manrope,system-ui,sans-serif}
+.chk{display:flex;gap:8px;align-items:center;margin:2px 0 12px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stats .card{margin:0;padding:11px}
+.shifts{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.shifts button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 12.5px Manrope,system-ui,sans-serif;padding:6px 11px;border-radius:99px;cursor:pointer}
+.shifts button.on{border-color:var(--acc);background:var(--acc);color:var(--acc-ink)}
+
+.plan{width:100%;height:auto;display:block;border-radius:12px}
+.room{fill:var(--bg);stroke:var(--line);stroke-width:2.5}
+.aisle{fill:var(--card);opacity:0.6}
+.fx{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.ac-box{fill:rgba(59,75,216,.12);stroke:var(--acc);stroke-width:1.5}
+.water-box{fill:rgba(15,123,87,.12);stroke:var(--ok);stroke-width:1.5}
+.gate{stroke:var(--sel);stroke-width:6;stroke-linecap:round}
+.tag{font:700 9.5px Manrope,system-ui,sans-serif;fill:var(--mute);text-anchor:middle}
+.d{fill:var(--free);stroke:var(--free-line);stroke-width:1.5}
+.desk-top{fill:rgba(255,255,255,0.35)}
+.c{fill:var(--free);stroke:var(--free-line);stroke-width:1.5}
+.t{font:800 11.5px Manrope,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.b .d{fill:var(--busy);stroke:var(--line)}.b .c{fill:var(--busy);stroke:var(--line)}.b .t{fill:var(--mute)}
+.m .d,.m .c{fill:var(--acc);stroke:var(--acc)}.m .t{fill:var(--acc-ink)}
+.s .d,.s .c{fill:var(--sel);stroke:var(--sel)}.s .t{fill:var(--sel-ink)}
+g[data-a]{cursor:pointer}
+
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1.5px solid var(--free-line);background:var(--free)}
+.legend i.b{background:var(--busy);border-color:var(--line)}.legend i.s{background:var(--sel);border-color:var(--sel)}.legend i.m{background:var(--acc);border-color:var(--acc)}
+.stu{padding:12px 0;border-top:1px solid var(--line)}
+.stu:first-of-type{border-top:0;padding-top:4px}
+.bar{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.notice-banner{background:var(--alert-bg);color:var(--alert-ink);padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.install-bar{background:linear-gradient(135deg,#3b4bd8,#2563eb);color:#fff;padding:11px 14px;border-radius:14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.badge{background:var(--warn);color:#fff;font-size:10px;padding:1px 5px;border-radius:99px;font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.paper-card{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.todo-item{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.todo-item.done span{text-decoration:line-through;color:var(--mute)}
+.img-prev{width:70px;height:70px;border-radius:12px;object-fit:cover;border:1.5px solid var(--acc);margin-bottom:8px;display:block}
+.banner-prev{width:100%;height:90px;border-radius:10px;object-fit:cover;border:1.5px solid var(--acc);margin-bottom:8px;display:block}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;max-width:90%;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+var SH=[["morning","Subah","6–12"],["afternoon","Dopahar","12–6"],["evening","Shaam","6–11"],["full","Full day","6–11"]];
+var NAME={morning:"Subah",afternoon:"Dopahar",evening:"Shaam",full:"Full day"};
+var PRICE={morning:500,afternoon:500,evening:500,full:600},REG=100,N=30;
+var KEY="slib_v5",NKEY="slib_notices_v3",CKEY="slib_cfg_v2",PKEY="slib_papers_v2",TKEY="slib_todos_v2";
+
+var defaultCfg={
+  libName:"Saraswati Self Study Library",
+  tagline:"Peaceful AC Hall · Free High-Speed Wi-Fi · Daily E-Papers",
+  wifi:"Library_5G / Pass: study2026",
+  logo:"",
+  banner:""
+};
+
+var seed=[
+  ["Rahul Sharma",3,"morning",1,"SSC CGL","Boring Road",""],
+  ["Priya Verma",4,"morning",0,"Banking","Kankarbagh",""],
+  ["Aman Gupta",7,"full",1,"UPSC / BPSC","Ashok Rajpath",""],
+  ["Neha Singh",8,"evening",0,"Railway NTPC","Bailey Road",""],
+  ["Vikas Yadav",11,"afternoon",1,"Bihar Police","Danapur",""],
+  ["Sonam Kumari",12,"morning",1,"SSC CHSL","Rajendra Nagar",""],
+  ["Sunil Kumar",null,null,0,"Railway Group D","Phulwari",""]
+];
+
+var defaultNotices=[
+  {id:101,type:"New Job",title:"SSC CGL 2026 Notification Out",date:"Last Date: 25 Dec 2026",desc:"Total 14,500+ posts. Graduate pass apply kar sakte hain. Official website ssc.gov.in par form bharein."},
+  {id:102,type:"Exam Date",title:"Railway NTPC CBT-1 Exam Date",date:"Exam: 15 Jan 2027 se shuru",desc:"Admit card exam se 4 din pehle download hoga. Apna city intimation check karein."},
+  {id:103,type:"Library Notice",title:"Sunday Special Current Affairs Test",date:"Is Ravivar, Subah 10 Baje",desc:"Sabhi shift ke students ke liye free mock test hall mein rakha gaya hai."}
+];
+
+var defaultPapers=[
+  {id:1,lang:"Hindi",name:"Dainik Jagran (दैनिक जागरण)",tag:"National & State E-Paper",url:"https://epaper.jagran.com/"},
+  {id:2,lang:"Hindi",name:"Hindustan (हिन्दुस्तान)",tag:"Daily Hindi E-Paper",url:"https://epaper.livehindustan.com/"},
+  {id:3,lang:"Hindi",name:"Dainik Bhaskar (दैनिक भास्कर)",tag:"Hindi News & Editorial",url:"https://epaper.bhaskar.com/"},
+  {id:4,lang:"Hindi",name:"Prabhat Khabar (प्रभात खबर)",tag:"Jharkhand / Bihar Special",url:"https://epaper.prabhatkhabar.com/"},
+  {id:5,lang:"English",name:"The Hindu",tag:"UPSC & SSC Editorial Best",url:"https://epaper.thehindu.com/"},
+  {id:6,lang:"English",name:"The Indian Express",tag:"Explained & Current Affairs",url:"https://epaper.indianexpress.com/"},
+  {id:7,lang:"English",name:"The Times of India",tag:"National English Daily",url:"https://epaper.indiatimes.com/"},
+  {id:8,lang:"Magazines",name:"PIB & Yojana / Kurukshetra",tag:"Govt Schemes & Current Affairs",url:"https://pib.gov.in/"}
+];
+
+function getStore(k,def){try{var d=JSON.parse(localStorage.getItem(k));if(d)return d}catch(e){}return def}
+var cfg=getStore(CKEY,defaultCfg);
+var students=getStore(KEY,seed.map(function(x,i){return{id:i+1,n:x[0],ph:"98111000"+(i<9?"0":"")+(i+1),s:x[1],sh:x[2],paid:!!x[3],exam:x[4],addr:x[5],photo:x[6],nw:false}}));
+var notices=getStore(NKEY,defaultNotices);
+var papers=getStore(PKEY,defaultPapers);
+var todos=getStore(TKEY,[{id:1,txt:"Daily Newspaper Editorial Padhna",done:false},{id:2,txt:"Maths 50 Questions Practice",done:false}]);
+
+var uid=null,role="student",view="morning",paperFilter="All",pick=null,info=null,ed=null,rm=null,am="login",inAt=null,baseMin=150,streak=6;
+var pomoSec=25*60,pomoRun=false,tempRegPhoto="",deferredPrompt=null;
+var app=document.getElementById("app"),tt;
+
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();
+  deferredPrompt=e;
+  render();
+});
+
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(students));
+    localStorage.setItem(NKEY,JSON.stringify(notices));
+    localStorage.setItem(CKEY,JSON.stringify(cfg));
+    localStorage.setItem(PKEY,JSON.stringify(papers));
+    localStorage.setItem(TKEY,JSON.stringify(todos));
+  }catch(e){toast("Storage full! Chhoti size ki photo chunein.")}
+}
+
+function me(){return students.find(function(x){return x.id===uid})}
+function ov(a,b){return a==="full"||b==="full"||a===b}
+function who(seat,sh,skip){return students.find(function(x){return x.s===seat&&x.id!==skip&&ov(x.sh,sh)})}
+function esc(t){return String(t||"").replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.className="show";clearTimeout(tt);tt=setTimeout(function(){t.className=""},2600)}
+function fmt(m){return Math.floor(m/60)+"h "+String(Math.floor(m%60)).padStart(2,"0")+"m"}
+function fmtPomo(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function todayMin(){return baseMin+(inAt?(Date.now()-inAt)/60000:0)}
+
+function readImage(file,maxW,cb){
+  if(!file)return;
+  var r=new FileReader();
+  r.onload=function(e){
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement("canvas"),w=img.width,h=img.height;
+      if(w>maxW){h*=maxW/w;w=maxW}
+      c.width=w;c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      cb(c.toDataURL("image/jpeg",0.78));
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+function defaultBannerGraphic(){
+  return '<div class="hero-default">'+
+    '<svg width="100%" height="110" viewBox="0 0 500 110" preserveAspectRatio="xMidYMid slice">'+
+      '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b4bd8"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient></defs>'+
+      '<rect width="500" height="110" fill="url(#g1)"/>'+
+      '<circle cx="430" cy="20" r="65" fill="#ffffff" opacity="0.06"/>'+
+      '<circle cx="70" cy="95" r="50" fill="#ffb703" opacity="0.12"/>'+
+      '<g transform="translate(330,18)" opacity="0.9">'+
+        '<rect x="0" y="45" width="130" height="10" rx="3" fill="#f59e0b"/>'+
+        '<rect x="10" y="15" width="14" height="30" rx="2" fill="#38bdf8"/>'+
+        '<rect x="27" y="10" width="16" height="35" rx="2" fill="#f43f5e"/>'+
+        '<rect x="46" y="18" width="14" height="27" rx="2" fill="#34d399"/>'+
+        '<rect x="64" y="12" width="18" height="33" rx="2" fill="#fbbf24"/>'+
+        '<path d="M95 45 L105 18 L115 45 Z" fill="#e2e8f0"/>'+
+        '<circle cx="105" cy="14" r="5" fill="#fde047"/>'+
+      '</g>'+
+      '<text x="20" y="42" fill="#ffffff" font-family="Manrope,sans-serif" font-weight="800" font-size="15">FOCUS · DISCIPLINE · SUCCESS</text>'+
+      '<text x="20" y="62" fill="#cbd5e1" font-family="Manrope,sans-serif" font-weight="600" font-size="11.5">AC Study Cabins · High-Speed Wi-Fi · Peaceful Hall</text>'+
+    '</svg>'+
+  '</div>';
+}
+
+function brandHeader(){
+  var isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+  var installHtml=(!isStandalone && deferredPrompt)?
+    '<div class="install-bar"><div><div style="font-weight:800;font-size:14px">📲 Phone mein App Install Karein</div><div style="font-size:12px;opacity:.9">Bina Play Store ke home screen par icon lagayein</div></div><button class="btn sm" style="background:#fff;color:#141a33" data-a="install_pwa">Install App</button></div>':'';
+
+  var bannerHtml=cfg.banner?'<img class="hero-img" src="'+cfg.banner+'" alt="Library Hall">':defaultBannerGraphic();
+  var logoHtml=cfg.logo?'<img class="logo" src="'+cfg.logo+'" alt="Logo">':'<div class="logo">🏛️</div>';
+  return installHtml+'<div class="hero-wrap">'+bannerHtml+
+    '<div class="brand-bar">'+logoHtml+
+      '<div style="flex:1;min-width:0"><h1>'+esc(cfg.libName)+'</h1>'+
+      '<div class="mute" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(cfg.tagline)+'</div></div>'+
+    '</div></div>';
+}
+
+function topNav(){
+  return '<div class="seg">'+
+    '<button data-a="role" data-v="student" class="'+(role==="student"?"on":"")+'">Student</button>'+
+    '<button data-a="role" data-v="papers" class="'+(role==="papers"?"on":"")+'">E-Paper & Study</button>'+
+    '<button data-a="role" data-v="alerts" class="'+(role==="alerts"?"on":"")+'">Jobs/Exam <span class="badge">'+notices.length+'</span></button>'+
+    '<button data-a="role" data-v="owner" class="'+(role==="owner"?"on":"")+'">Owner</button>'+
+  '</div>';
+}
+
+function shiftBar(){
+  return '<div class="shifts">'+SH.map(function(s){
+    return '<button data-a="shift" data-v="'+s[0]+'" class="'+(view===s[0]?"on":"")+'">'+s[1]+" "+s[2]+'</button>';
+  }).join("")+'</div>';
+}
+
+function plan(own){
+  var g="",r,c,i,x,y,w,k;
+  for(r=0;r<5;r++)for(c=0;c<6;c++){
+    i=r*6+c+1;
+    x=c<3?16+c*48:186+(c-3)*48;
+    y=56+r*56;
+    w=who(i,view);k="";
+    if(w)k=(!own&&w.id===uid)?"m":"b";else if(!own&&pick===i)k="s";
+    g+='<g class="'+k+'" data-a="seat" data-v="'+i+'" tabindex="0" role="button">'+
+       '<rect class="d" x="'+x+'" y="'+y+'" width="42" height="28" rx="6"/>'+
+       '<rect class="desk-top" x="'+(x+3)+'" y="'+(y+2)+'" width="36" height="5" rx="2"/>'+
+       '<rect class="c" x="'+(x+12)+'" y="'+(y+31)+'" width="18" height="9" rx="4.5"/>'+
+       '<text class="t" x="'+(x+21)+'" y="'+(y+19)+'">'+i+'</text></g>';
+  }
+  return '<svg class="plan" viewBox="0 0 340 365">'+
+    '<rect class="room" x="3" y="3" width="334" height="359" rx="16"/>'+
+    '<rect class="aisle" x="161" y="48" width="18" height="285" rx="6"/>'+
+    '<text class="tag" x="170" y="195" transform="rotate(-90 170 195)" opacity="0.6">WALKWAY</text>'+
+    '<rect class="fx" x="16" y="12" width="76" height="26" rx="6"/>'+
+    '<text class="tag" x="54" y="28">🖥️ Counter</text>'+
+    '<rect class="ac-box" x="115" y="12" width="90" height="22" rx="5"/>'+
+    '<text class="tag" x="160" y="26">❄️ Central AC</text>'+
+    '<rect class="water-box" x="225" y="12" width="98" height="26" rx="6"/>'+
+    '<text class="tag" x="274" y="28">💧 RO Water</text>'+
+    '<path class="gate" d="M135 359h70"/>'+
+    '<text class="tag" x="170" y="349">🚪 Main Entrance</text>'+
+    g+'</svg>';
+}
+
+function legend(own){
+  return '<div class="legend"><span><i></i>Khali Cabin</span><span><i class="b"></i>Booked</span>'+(own?'':'<span><i class="s"></i>Selected</span><span><i class="m"></i>Aapki Seat</span>')+'</div>';
+}
+
+function avatarHtml(u){
+  if(u.photo)return '<img class="avatar" src="'+u.photo+'" alt="Photo">';
+  return '<div class="avatar">'+esc((u.n||"S").charAt(0).toUpperCase())+'</div>';
+}
+
+function auth(){
+  var h='';
+  if(notices.length){
+    h+='<div class="notice-banner" data-a="role" data-v="alerts"><span>🔔 Latest: '+esc(notices[0].title)+'</span><span>Dekhein →</span></div>';
+  }
+  h+='<div class="seg"><button data-a="am" data-v="login" class="'+(am==="login"?"on":"")+'">Student Login</button><button data-a="am" data-v="reg" class="'+(am==="reg"?"on":"")+'">Naya Registration</button></div><div class="card">';
+  if(am==="login"){
+    h+='<label class="mute" for="lp">Registered Phone Number</label>'+
+       '<input id="lp" class="in" inputmode="numeric" maxlength="10" placeholder="10 digit number">'+
+       '<button class="btn" data-a="login">Login karo</button>'+
+       '<div class="mute" style="margin-top:12px">Demo Login: <b>9811100001</b> ya <b>9811100007</b></div>';
+  } else {
+    h+='<label class="mute">Apni Photo Lagayein (Optional)</label>'+
+       (tempRegPhoto?'<img src="'+tempRegPhoto+'" class="img-prev">':'')+
+       '<input type="file" accept="image/*" class="in" data-img="reg">'+
+       '<label class="mute" for="rn">Poora Naam *</label>'+
+       '<input id="rn" class="in" placeholder="Jaise: Amit Kumar">'+
+       '<label class="mute" for="rp">Phone Number (Login ID) *</label>'+
+       '<input id="rp" class="in" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number">'+
+       '<label class="mute" for="rex">Kis Exam ki Taiyari kar rahe hain? *</label>'+
+       '<select id="rex" class="in">'+
+         '<option value="SSC (CGL/CHSL/GD)">SSC (CGL / CHSL / GD)</option>'+
+         '<option value="Railway (NTPC/Group D)">Railway (NTPC / Group D)</option>'+
+         '<option value="UPSC / State PCS">UPSC / State PCS</option>'+
+         '<option value="Banking (IBPS/SBI)">Banking (IBPS / SBI)</option>'+
+         '<option value="Police / Defence">Police / Defence</option>'+
+         '<option value="NEET / JEE / College">NEET / JEE / College</option>'+
+         '<option value="Other Exam">Other Exam</option>'+
+       '</select>'+
+       '<label class="mute" for="rad">Pata / Mohalla (Address) *</label>'+
+       '<input id="rad" class="in" placeholder="Jaise: Chandankiyari, Bokaro">'+
+       '<div class="bar row"><div><div class="big">₹'+REG+'</div><div class="mute">One-time registration fee</div></div><button class="btn" data-a="reg">Pay & Register</button></div>';
+  }
+  return h+'</div>';
+}
+
+function stu(){
+  var u=me();if(!u)return auth();
+  var h='<div class="card"><div class="row"><div style="display:flex;align-items:center;gap:10px">'+avatarHtml(u)+
+        '<div><div style="font-weight:800;font-size:17px">Namaste '+esc(u.n)+' 👋</div><div class="mute">🎯 '+esc(u.exam||'General')+' · 📍 '+esc(u.addr||'')+'</div></div></div>'+
+        '<button class="btn sm alt" data-a="out">Logout</button></div>'+
+        '<div class="bar row" style="margin-top:10px;padding-top:8px"><span class="mute">📶 Wi-Fi: <b>'+esc(cfg.wifi)+'</b></span><button class="btn sm alt" data-a="role" data-v="papers">📰 Newspapers</button></div></div>';
+
+  if(notices.length){
+    h+='<div class="notice-banner" data-a="role" data-v="alerts"><span>📢 '+esc(notices[0].title)+' ('+esc(notices[0].date)+')</span><span>Sab dekhein →</span></div>';
+  }
+  h+='<div class="card"><div class="row"><div><div class="mute">Aapki Seat</div><div class="big">'+(u.s?"Cabin #"+u.s:"Abhi nahi")+'</div></div><div class="mute" style="text-align:right">'+(u.s?NAME[u.sh]+" shift":"Neeche naksha se seat chuno")+'</div></div></div>';
+  h+='<div class="card"><div class="row"><h2 style="margin:0">Monthly Fees</h2>'+(u.s?'<span class="pill'+(u.paid?"":" due")+'">'+(u.paid?"Paid":"Baaki hai")+'</span>':'')+'</div>';
+  if(u.s)h+='<div class="row" style="margin-top:8px"><div><div class="big">₹'+PRICE[u.sh]+'</div><div class="mute">'+(u.paid?"Agli date: 5 Jan":"Last date: 10 Dec")+'</div></div>'+(u.paid?'':'<button class="btn" data-a="pay">UPI se pay karo</button>')+'</div>';
+  else h+='<div class="mute" style="margin-top:6px">Seat book karne ke baad fees yahan dikhegi.</div>';
+  h+='</div><div class="card"><div class="row"><div><div class="mute">Aaj Padhai</div><div class="big" id="hrs">'+fmt(todayMin())+'</div><div class="mute">🔥 '+streak+' din ki streak</div></div><button class="btn'+(inAt?" alt":"")+'" data-a="io">'+(inAt?"Exit karo":"Entry (QR scan)")+'</button></div></div>';
+  h+='<div class="card"><h2>🏛️ Library Floor Plan (Seat Chuno)</h2>'+shiftBar()+plan(false)+legend(false);
+  if(pick)h+='<div class="bar row"><div><b>Cabin #'+pick+'</b> · '+NAME[view]+'<div class="mute">₹'+PRICE[view]+' per mahina</div></div><button class="btn" data-a="book">Seat book karo</button></div>';
+  return h+'</div>';
+}
+
+function papersView(){
+  var cats=["All","Hindi","English","Magazines"];
+  var list=papers.filter(function(p){return paperFilter==="All"||p.lang===paperFilter});
+  var h='<div class="card"><h2>📰 Daily E-Newspapers (Hindi & English)</h2><div class="mute" style="margin-bottom:10px">Current affairs aur editorial padhne ke liye kisi bhi akhbar par click karein:</div>';
+  h+='<div class="shifts">'+cats.map(function(c){
+    return '<button data-a="pfilter" data-v="'+c+'" class="'+(paperFilter===c?"on":"")+'">'+(c==="All"?"Sabhi ("+papers.length+")":c)+'</button>';
+  }).join("")+'</div>';
+
+  h+='<div class="grid2">';
+  list.forEach(function(p){
+    h+='<div class="paper-card"><div><span class="pill '+(p.lang==="Hindi"?"due":"job")+'">'+esc(p.lang)+'</span>'+
+       '<div style="font-weight:800;font-size:14px;margin-top:6px">'+esc(p.name)+'</div>'+
+       '<div class="mute" style="font-size:11.5px">'+esc(p.tag)+'</div></div>'+
+       '<div class="acts" style="margin-top:4px"><a class="btn sm" href="'+esc(p.url)+'" target="_blank" rel="noopener">Padhein ↗</a>'+
+       (p.id>8?'<button class="btn sm danger" data-a="del_paper" data-v="'+p.id+'">✕</button>':'')+'</div></div>';
+  });
+  h+='</div></div>';
+
+  h+='<div class="card"><div class="row"><div><h2>⏱️ Focus Study Timer</h2><div class="mute">25 min padhai, 5 min break</div></div><div class="big" id="pomo">'+fmtPomo(pomoSec)+'</div></div>'+
+     '<div class="acts"><button class="btn sm" data-a="pomo_toggle">'+(pomoRun?'Pause':'Start Timer')+'</button><button class="btn sm alt" data-a="pomo_reset">Reset (25m)</button><button class="btn sm alt" data-a="pomo_50">50m Session</button></div></div>';
+
+  h+='<div class="card"><h2>✅ Aaj ka Study Target (To-Do)</h2>'+
+     '<div class="row" style="margin-bottom:8px"><input id="td_in" class="in" style="margin:0" placeholder="Jaise: Lucent GK 10 page padhna..."><button class="btn sm" data-a="add_todo">+ Add</button></div>';
+  todos.forEach(function(t){
+    h+='<div class="todo-item '+(t.done?'done':'')+'"><span data-a="tog_todo" data-v="'+t.id+'" style="cursor:pointer;flex:1">'+(t.done?'☑️ ':'⬜ ')+esc(t.txt)+'</span><button class="btn sm danger" data-a="del_todo" data-v="'+t.id+'">✕</button></div>';
+  });
+  h+='</div>';
+
+  h+='<div class="card"><h2>➕ Naya E-Paper / Study PDF Link Jodein</h2>'+
+     '<select id="pp_lang" class="in"><option value="Hindi">Hindi Newspaper</option><option value="English">English Newspaper</option><option value="Magazines">Magazine / PDF Notes</option></select>'+
+     '<input id="pp_name" class="in" placeholder="Newspaper ya Magazine ka naam">'+
+     '<input id="pp_tag" class="in" placeholder="Short detail (Jaise: Jharkhand/Bihar Edition)">'+
+     '<input id="pp_url" class="in" placeholder="Website Link (https://...)">'+
+     '<button class="btn sm" data-a="add_paper">List mein Jodein</button></div>';
+  return h;
+}
+
+function alertsView(){
+  var h='<div class="card"><h2>🔔 Naya Job / Exam Alert Dalein (Owner)</h2>'+
+     '<label class="mute">Category</label>'+
+     '<select id="nt_type" class="in"><option value="New Job">New Job Vacancy</option><option value="Exam Date">Exam Date / Admit Card</option><option value="Library Notice">Library Notice</option></select>'+
+     '<label class="mute">Title (Exam ya Bharti ka naam)</label>'+
+     '<input id="nt_title" class="in" placeholder="Jaise: JSSC CGL / SSC GD Form">'+
+     '<label class="mute">Important Date (Last Date / Exam Date)</label>'+
+     '<input id="nt_date" class="in" placeholder="Jaise: Last Date: 30 Dec 2026">'+
+     '<label class="mute">Details / Jankari</label>'+
+     '<input id="nt_desc" class="in" placeholder="Qualification, website ya zaroori baat likhein">'+
+     '<button class="btn" data-a="add_notice">Sabhi Students ko Bhejein</button></div>';
+
+  h+='<div class="card"><h2>Latest Jobs & Exam Dates ('+notices.length+')</h2>';
+  if(!notices.length) h+='<div class="mute">Abhi koi naya notification nahi hai.</div>';
+  notices.forEach(function(n){
+    h+='<div class="stu"><div class="row"><span class="pill '+(n.type==="Exam Date"?"due":"job")+'">'+esc(n.type)+'</span><button class="btn sm danger" data-a="del_notice" data-v="'+n.id+'">Hatao</button></div>'+
+       '<div style="font-weight:800;font-size:15.5px;margin-top:6px">'+esc(n.title)+'</div>'+
+       '<div style="color:var(--warn);font-weight:700;font-size:13px;margin:2px 0">📅 '+esc(n.date)+'</div>'+
+       '<div class="mute">'+esc(n.desc)+'</div></div>';
+  });
+  return h+'</div>';
+}
+
+function editor(){
+  var o='<option value="">Seat nahi</option>',k,w;
+  for(k=1;k<=N;k++){w=who(k,ed.sh,ed.id);o+='<option value="'+k+'"'+(w?' disabled':'')+(ed.s===k?' selected':'')+'>Cabin #'+k+(w?' (booked)':'')+'</option>'}
+  return '<div class="card" id="ed"><h2>'+(ed.id?'Student Edit Karein':'Naya Student Jodein')+'</h2>'+
+    '<label class="mute">Student Photo</label>'+
+    (ed.photo?'<img src="'+ed.photo+'" class="img-prev">':'')+
+    '<input type="file" accept="image/*" class="in" data-img="ed">'+
+    '<label class="mute">Naam</label><input class="in" data-f="n" value="'+esc(ed.n)+'">'+
+    '<label class="mute">Phone</label><input class="in" data-f="ph" inputmode="numeric" maxlength="10" value="'+esc(ed.ph)+'">'+
+    '<label class="mute">Target Exam</label><input class="in" data-f="exam" placeholder="SSC, UPSC, Railway..." value="'+esc(ed.exam||'')+'">'+
+    '<label class="mute">Address</label><input class="in" data-f="addr" placeholder="Pata" value="'+esc(ed.addr||'')+'">'+
+    '<label class="mute">Shift</label><select class="in" data-f="sh">'+SH.map(function(s){return '<option value="'+s[0]+'"'+(ed.sh===s[0]?' selected':'')+'>'+s[1]+' ₹'+PRICE[s[0]]+'</option>'}).join("")+'</select>'+
+    '<label class="mute">Seat</label><select class="in" data-f="s">'+o+'</select>'+
+    '<label class="chk"><input type="checkbox" data-f="paid"'+(ed.paid?' checked':'')+'> Fees Paid</label>'+
+    '<div class="acts"><button class="btn" data-a="esave">Save</button><button class="btn alt" data-a="ecancel">Cancel</button></div></div>';
+}
+
+function own(){
+  var n=0,k,due=0,got=0;
+  for(k=1;k<=N;k++)if(who(k,view))n++;
+  students.forEach(function(s){if(s.nw)got+=REG;if(s.s){if(s.paid)got+=PRICE[s.sh];else due++}});
+
+  var h='<div class="stats"><div class="card"><div class="mute">Cabins Bhari</div><div class="big">'+n+'/'+N+'</div></div><div class="card"><div class="mute">Fees Baaki</div><div class="big">'+due+'</div></div><div class="card"><div class="mute">Collection</div><div class="big">₹'+got.toLocaleString("en-IN")+'</div></div></div>';
+
+  h+='<div class="card"><h2>🏛️ Library Photos, Logo & Branding</h2>'+
+     '<label class="mute">1. Library Hall ki Photo / Cover Banner Lagayein</label>'+
+     (cfg.banner?'<img src="'+cfg.banner+'" class="banner-prev">':'')+
+     '<input type="file" accept="image/*" class="in" data-img="banner">'+
+     '<label class="mute">2. Library ka Official Logo Lagayein</label>'+
+     '<input type="file" accept="image/*" class="in" data-img="logo">'+
+     '<label class="mute">Library ka Naam</label>'+
+     '<input id="cfg_name" class="in" value="'+esc(cfg.libName)+'">'+
+     '<label class="mute">Tagline / Facilities</label>'+
+     '<input id="cfg_tag" class="in" value="'+esc(cfg.tagline)+'">'+
+     '<label class="mute">Wi-Fi Name & Password</label>'+
+     '<input id="cfg_wifi" class="in" value="'+esc(cfg.wifi)+'">'+
+     '<div class="acts"><button class="btn sm" data-a="save_cfg">Settings Save Karein</button>'+
+     (cfg.logo?'<button class="btn sm danger" data-a="rm_logo">Logo Hatayein</button>':'')+
+     (cfg.banner?'<button class="btn sm danger" data-a="rm_banner">Hall Photo Hatayein</button>':'')+'</div></div>';
+
+  h+='<div class="card"><h2>Live Graphic Floor Plan</h2>'+shiftBar()+plan(true)+legend(true);
+  if(info){var w=who(info,view);h+='<div class="bar">'+(w?'<b>Cabin #'+info+'</b> · '+esc(w.n)+' ('+esc(w.exam||'')+') · '+NAME[w.sh]+' · '+(w.paid?"Fees paid":"Fees baaki"):'<b>Cabin #'+info+'</b> · is shift mein khali')+'</div>'}
+  h+='</div>'+(ed?editor():'')+'<div class="card"><div class="row"><h2 style="margin:0">Students ('+students.length+')</h2><div class="acts" style="margin:0"><button class="btn sm" data-a="add">+ Jodo</button>'+(due?'<button class="btn sm alt" data-a="remindall">Reminder</button>':'')+'</div></div>';
+  students.forEach(function(s){
+    h+='<div class="stu"><div class="row"><div style="display:flex;align-items:center;gap:10px">'+avatarHtml(s)+
+       '<div><b>'+esc(s.n)+'</b> <span class="mute">('+esc(s.exam||'Exam N/A')+')</span>'+
+       '<div class="mute">📞 '+esc(s.ph)+' · 📍 '+esc(s.addr||'Address N/A')+'</div>'+
+       '<div class="mute">'+(s.s?'Cabin #'+s.s+' · '+NAME[s.sh]+' · ₹'+PRICE[s.sh]:'Seat nahi chuni')+'</div></div></div>'+
+       (s.s?'<span class="pill'+(s.paid?"":" due")+'">'+(s.paid?"Paid":"Baaki")+'</span>':'')+'</div>'+
+       '<div class="acts">'+
+       (rm===s.id?'<span class="mute" style="color:var(--warn);font-weight:700">Pakka hata dein?</span><button class="btn sm danger" data-a="rmok" data-v="'+s.id+'">Haan, Hatao</button><button class="btn sm alt" data-a="rmno">Nahi</button>':
+       '<button class="btn sm alt" data-a="edit" data-v="'+s.id+'">Edit</button>'+
+       '<button class="btn sm danger" data-a="rm" data-v="'+s.id+'">Hatao</button>'+
+       (s.s&&!s.paid?'<button class="btn sm" data-a="collect" data-v="'+s.id+'">Fees Mili</button>':''))+
+       '</div></div>';
+  });
+  return h+'</div>';
+}
+
+function render(){
+  var body=role==="student"?stu():(role==="papers"?papersView():(role==="alerts"?alertsView():own()));
+  app.innerHTML=brandHeader()+topNav()+body;
+}
+function val(id){var el=document.getElementById(id);return el?el.value.trim():""}
+function phOk(p){if(!/^\d{10}$/.test(p)){toast("10 digit ka sahi phone number likho");return false}return true}
+
+app.addEventListener("change",function(e){
+  var imgType=e.target.dataset.img;
+  if(imgType && e.target.files && e.target.files[0]){
+    var maxW=imgType==="banner"?650:220;
+    readImage(e.target.files[0],maxW,function(dataUrl){
+      if(imgType==="logo"){cfg.logo=dataUrl;save();toast("Library Logo lag gaya!");render()}
+      else if(imgType==="banner"){cfg.banner=dataUrl;save();toast("Library Hall Photo lag gayi!");render()}
+      else if(imgType==="reg"){tempRegPhoto=dataUrl;render()}
+      else if(imgType==="ed" && ed){ed.photo=dataUrl;render()}
+    });
+    return;
+  }
+  var f=e.target.dataset.f;if(!f||!ed)return;
+  if(f==="s")ed.s=e.target.value?+e.target.value:null;
+  if(f==="sh"){ed.sh=e.target.value;if(ed.s&&who(ed.s,ed.sh,ed.id))ed.s=null;render()}
+});
+
+app.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b)return;
+  var a=b.dataset.a,v=b.dataset.v,u=me(),t,n,p,ex,ad;
+  if(a==="install_pwa" && deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){deferredPrompt=null;render()});
+    return;
+  }
+  if(a==="role"){role=v;pick=null;info=null;ed=null;rm=null}
+  else if(a==="shift"){view=v;pick=null;info=null}
+  else if(a==="pfilter"){paperFilter=v}
+  else if(a==="am"){am=v;tempRegPhoto=""}
+  else if(a==="login"){
+    p=val("lp");if(!phOk(p))return;
+    t=students.find(function(x){return x.ph===p});
+    if(!t){toast("Ye number registered nahi hai. Pehle registration karein.");return}
+    uid=t.id;toast("Namaste "+t.n);
+  }
+  else if(a==="reg"){
+    n=val("rn");p=val("rp");ex=val("rex");ad=val("rad");
+    if(!n){toast("Apna naam likho");return}
+    if(!phOk(p))return;
+    if(!ad){toast("Apna pata (address) likho");return}
+    if(students.some(function(x){return x.ph===p})){toast("Ye number pehle se registered hai. Login karein.");return}
+    t={id:Date.now(),n:n,ph:p,exam:ex,addr:ad,photo:tempRegPhoto,s:null,sh:null,paid:false,nw:true};
+    students.push(t);uid=t.id;tempRegPhoto="";save();toast("₹"+REG+" pay hua. Registration safal!");
+  }
+  else if(a==="out"){uid=null;pick=null;inAt=null;am="login"}
+  else if(a==="seat"){
+    n=+v;
+    if(role==="owner"){info=n}
+    else{t=who(n,view);if(t){toast(t.id===uid?"Ye aapki seat hai":"Ye seat booked hai");return}pick=n}
+  }
+  else if(a==="book"){if(!u.s||u.sh!==view)u.paid=false;u.s=pick;u.sh=view;pick=null;save();toast("Cabin #"+u.s+" book ho gayi")}
+  else if(a==="pay"){u.paid=true;save();toast("₹"+PRICE[u.sh]+" UPI se pay hua")}
+  else if(a==="io"){if(inAt){baseMin=todayMin();inAt=null;toast("Exit ho gaya. Aaj "+fmt(baseMin)+" padhai.")}else{inAt=Date.now();toast("Entry ho gayi. Happy studying!")}}
+  else if(a==="add"){ed={id:null,n:"",ph:"",exam:"",addr:"",photo:"",sh:"morning",s:null,paid:false}}
+  else if(a==="edit"){t=students.find(function(x){return x.id===+v});ed={id:t.id,n:t.n,ph:t.ph,exam:t.exam||"",addr:t.addr||"",photo:t.photo||"",sh:t.sh||"morning",s:t.s,paid:t.paid}}
+  else if(a==="ecancel"){ed=null}
+  else if(a==="esave"){
+    n=ed.n.trim();p=String(ed.ph).trim();
+    if(!n){toast("Naam likho");return}
+    if(!phOk(p))return;
+    if(students.some(function(x){return x.ph===p&&x.id!==ed.id})){toast("Ye number pehle se registered hai");return}
+    t={n:n,ph:p,exam:ed.exam.trim(),addr:ed.addr.trim(),photo:ed.photo||"",s:ed.s,sh:ed.s?ed.sh:null,paid:ed.s?!!ed.paid:false};
+    if(ed.id)Object.assign(students.find(function(x){return x.id===ed.id}),t);
+    else{t.id=Date.now();t.nw=false;students.push(t)}
+    ed=null;save();toast("Details save ho gayi");
+  }
+  else if(a==="rm"){rm=+v}
+  else if(a==="rmno"){rm=null}
+  else if(a==="rmok"){
+    students=students.filter(function(x){return x.id!==+v});
+    if(uid===+v)uid=null;rm=null;save();toast("Student ko library se hata diya gaya");
+  }
+  else if(a==="collect"){t=students.find(function(x){return x.id===+v});t.paid=true;save();toast(t.n+" ki fees jama ho gayi")}
+  else if(a==="remindall"){toast(students.filter(function(x){return x.s&&!x.paid}).length+" students ko fees reminder bheja gaya")}
+  else if(a==="save_cfg"){
+    cfg.libName=val("cfg_name")||"Self Study Library";
+    cfg.tagline=val("cfg_tag");
+    cfg.wifi=val("cfg_wifi");
+    save();toast("Library settings update ho gayi!");
+  }
+  else if(a==="rm_logo"){cfg.logo="";save();toast("Logo hata diya gaya")}
+  else if(a==="rm_banner"){cfg.banner="";save();toast("Hall photo hata di gayi")}
+  else if(a==="add_notice"){
+    var tp=val("nt_type"),tl=val("nt_title"),dt=val("nt_date"),ds=val("nt_desc");
+    if(!tl||!dt){toast("Title aur Date likhna zaroori hai");return}
+    notices.unshift({id:Date.now(),type:tp,title:tl,date:dt,desc:ds});
+    save();toast("Naya alert sabhi students ko dikhne laga hai!");
+  }
+  else if(a==="del_notice"){notices=notices.filter(function(x){return x.id!==+v});save();toast("Notification hata diya gaya")}
+  else if(a==="add_paper"){
+    var pl=val("pp_lang"),pn=val("pp_name"),pt=val("pp_tag"),pu=val("pp_url");
+    if(!pn||!pu){toast("Newspaper ka naam aur link likho");return}
+    if(!/^https?:\/\//i.test(pu))pu="https://"+pu;
+    papers.push({id:Date.now(),lang:pl,name:pn,tag:pt||"Daily E-Paper",url:pu});
+    save();toast("Naya E-Paper joda gaya!");
+  }
+  else if(a==="del_paper"){papers=papers.filter(function(x){return x.id!==+v});save();toast("Hata diya gaya")}
+  else if(a==="pomo_toggle"){pomoRun=!pomoRun}
+  else if(a==="pomo_reset"){pomoRun=false;pomoSec=25*60}
+  else if(a==="pomo_50"){pomoRun=false;pomoSec=50*60}
+  else if(a==="add_todo"){
+    var tx=val("td_in");if(!tx)return;
+    todos.push({id:Date.now(),txt:tx,done:false});save();
+  }
+  else if(a==="tog_todo"){var td=todos.find(function(x){return x.id===+v});if(td)td.done=!td.done;save()}
+  else if(a==="del_todo"){todos=todos.filter(function(x){return x.id!==+v});save()}
+  render();
+  if(a==="edit"||a==="add"){var el=document.getElementById("ed");if(el)el.scrollIntoView({block:"center"})}
+});
+
+app.addEventListener("input",function(e){var f=e.target.dataset.f;if(!f||!ed||e.target.tagName==="SELECT")return;ed[f]=e.target.type==="checkbox"?e.target.checked:e.target.value});
+
+setInterval(function(){
+  var el=document.getElementById("hrs");if(el&&inAt)el.textContent=fmt(todayMin());
+  if(pomoRun){
+    if(pomoSec>0){pomoSec--;var pel=document.getElementById("pomo");if(pel)pel.textContent=fmtPomo(pomoSec)}
+    else{pomoRun=false;toast("⏰ Focus session poora hua! Thoda break lein.");render()}
+  }
+},1000);
+render();
+</script>
+</body>
+</html>
