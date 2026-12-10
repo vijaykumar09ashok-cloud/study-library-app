@@ -3,23 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3b4bd8">
+<meta name="theme-color" content="#18181b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Self Study Library Pro</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Self Study Library Pro — Ultimate Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>
-// Dynamic PWA Manifest so Android installs it as a standalone App
 (function(){
-  var svgIcon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#3b4bd8"/><text x="96" y="122" font-size="95" text-anchor="middle" fill="#ffffff">🏛️</text></svg>';
+  var svgIcon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#18181b"/><text x="96" y="122" font-size="95" text-anchor="middle" fill="#facc15">🏛️</text></svg>';
   var iconUrl='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svgIcon)));
   var manifest={
     name:"Self Study Library Pro",
     short_name:"Study Library",
     start_url:location.href,
     display:"standalone",
-    background_color:"#eef1f7",
-    theme_color:"#3b4bd8",
+    background_color:"#faf8f2",
+    theme_color:"#18181b",
     icons:[{src:iconUrl,sizes:"192x192",type:"image/svg+xml"},{src:iconUrl,sizes:"512x512",type:"image/svg+xml"}]
   };
   var blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
@@ -30,97 +29,195 @@
 })();
 </script>
 <style>
-:root{--bg:#eef1f7;--card:#fff;--ink:#141a33;--mute:#5d6682;--line:#dde2ee;--acc:#3b4bd8;--acc-ink:#fff;--free:#dff5ec;--free-line:#38a169;--busy:#e2e8f0;--sel:#ffb703;--sel-ink:#141a33;--warn:#c2410c;--ok:#0f7b57;--alert-bg:#fef3c7;--alert-ink:#92400e;color-scheme:light;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1426;--card:#171d35;--ink:#eef0fa;--mute:#9aa3c2;--line:#262e4d;--acc:#8d9bff;--acc-ink:#0f1426;--free:#173a31;--free-line:#2f8a6c;--busy:#2a3150;--sel:#ffc233;--warn:#fb923c;--ok:#4ade9f;--alert-bg:#382810;--alert-ink:#fcd34d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1426;--card:#171d35;--ink:#eef0fa;--mute:#9aa3c2;--line:#262e4d;--acc:#8d9bff;--acc-ink:#0f1426;--free:#173a31;--free-line:#2f8a6c;--busy:#2a3150;--sel:#ffc233;--warn:#fb923c;--ok:#4ade9f;--alert-bg:#382810;--alert-ink:#fcd34d;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Manrope,system-ui,"Segoe UI",sans-serif;user-select:none}
-input,select{user-select:auto}
-#app{max-width:500px;margin:0 auto;padding:12px 14px 90px}
-h1{font-size:19px;font-weight:800;margin:0}
-h2{font-size:15px;font-weight:800;margin:0 0 8px}
+:root{
+  --bg:#f4f6fb;--cream:#faf8f2;--card:#ffffff;--ink:#111827;--mute:#64748b;--line:#e2e8f0;
+  --gold:#facc15;--gold-dark:#ca8a04;--gold-soft:#fefce8;--gold-border:#eab308;
+  --red:#dc2626;--green:#16a34a;--green-bg:#dcfce7;
+  --free:#dcfce7;--free-line:#22c55e;--busy:#e2e8f0;--sel:#facc15;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 14px/1.42 Manrope,system-ui,-apple-system,sans-serif;overflow-x:hidden}
+#app{max-width:480px;margin:0 auto;min-height:100vh;position:relative}
 
-.hero-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:10px;background:var(--card)}
-.hero-img{width:100%;height:135px;object-fit:cover;display:block}
-.hero-default{width:100%;height:110px;background:linear-gradient(135deg,#3b4bd8 0%,#1e293b 100%);display:flex;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden}
-.brand-bar{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card)}
-.logo{width:48px;height:48px;border-radius:12px;object-fit:cover;background:var(--acc);color:var(--acc-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;flex:none;border:2px solid var(--card);margin-top:-26px;box-shadow:0 4px 10px rgba(0,0,0,0.15);position:relative;z-index:2}
-.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--busy);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:none;border:1.5px solid var(--acc)}
+/* ================= KEYFRAME ANIMATIONS ================= */
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,0.45)}70%{box-shadow:0 0 0 12px rgba(250,204,21,0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{opacity:0;transform:scale(0.9)}100%{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes acWave{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.85;transform:translateY(3px)}}
 
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:12px;gap:2px}
-.seg button{flex:1;border:0;background:none;color:var(--mute);font:600 12px Manrope,system-ui,sans-serif;padding:8px 3px;border-radius:9px;cursor:pointer;white-space:nowrap}
-.seg button.on{background:var(--acc);color:var(--acc-ink)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.mute{color:var(--mute);font-size:12.5px}
-.big{font-size:23px;font-weight:800;line-height:1.1}
-.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--free);color:var(--ok);white-space:nowrap}
-.pill.due{background:rgba(194,65,12,.14);color:var(--warn)}
-.pill.job{background:rgba(59,75,216,.14);color:var(--acc)}
-.btn{border:0;background:var(--acc);color:var(--acc-ink);font:700 13.5px Manrope,system-ui,sans-serif;padding:9px 13px;border-radius:11px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
-.btn.alt{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
-.btn.danger{background:transparent;color:var(--warn);border:1.5px solid var(--warn)}
-.btn.sm{padding:6px 10px;font-size:12px}
-.in{display:block;width:100%;margin:4px 0 11px;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:400 14.5px Manrope,system-ui,sans-serif}
-.chk{display:flex;gap:8px;align-items:center;margin:2px 0 12px;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.stats .card{margin:0;padding:11px}
-.shifts{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
-.shifts button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 12.5px Manrope,system-ui,sans-serif;padding:6px 11px;border-radius:99px;cursor:pointer}
-.shifts button.on{border-color:var(--acc);background:var(--acc);color:var(--acc-ink)}
+.anim-up{animation:slideUp .35s cubic-bezier(.16,1,.3,1) both}
+.anim-pop{animation:popIn .28s cubic-bezier(.16,1,.3,1) both}
+.float-ico{animation:floatY 3s ease-in-out infinite}
+.pulse-gold{animation:pulseGlow 2.2s infinite}
 
-.plan{width:100%;height:auto;display:block;border-radius:12px}
-.room{fill:var(--bg);stroke:var(--line);stroke-width:2.5}
-.aisle{fill:var(--card);opacity:0.6}
-.fx{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-.ac-box{fill:rgba(59,75,216,.12);stroke:var(--acc);stroke-width:1.5}
-.water-box{fill:rgba(15,123,87,.12);stroke:var(--ok);stroke-width:1.5}
-.gate{stroke:var(--sel);stroke-width:6;stroke-linecap:round}
-.tag{font:700 9.5px Manrope,system-ui,sans-serif;fill:var(--mute);text-anchor:middle}
-.d{fill:var(--free);stroke:var(--free-line);stroke-width:1.5}
-.desk-top{fill:rgba(255,255,255,0.35)}
-.c{fill:var(--free);stroke:var(--free-line);stroke-width:1.5}
-.t{font:800 11.5px Manrope,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}
-.b .d{fill:var(--busy);stroke:var(--line)}.b .c{fill:var(--busy);stroke:var(--line)}.b .t{fill:var(--mute)}
-.m .d,.m .c{fill:var(--acc);stroke:var(--acc)}.m .t{fill:var(--acc-ink)}
-.s .d,.s .c{fill:var(--sel);stroke:var(--sel)}.s .t{fill:var(--sel-ink)}
-g[data-a]{cursor:pointer}
+/* ================= LOGIN & REGISTRATION SCREEN ================= */
+.auth-screen{min-height:100vh;background:radial-gradient(circle at top,#fef9c3 0%,var(--cream) 48%,#f5f3eb 100%);padding:30px 22px 26px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+.auth-logo-wrap{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;background:#18181b;border:3.5px solid var(--gold-border);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.auth-logo-wrap img{width:100%;height:100%;object-fit:cover}
+.auth-logo-txt{font-size:44px;color:var(--gold)}
+.auth-sub{font-size:14.5px;color:#57534e;font-weight:600;margin:0 0 2px}
+.auth-title{font-size:21px;font-weight:800;color:#18181b;margin:0 0 10px}
+.gold-dash{width:32px;height:3.5px;background:var(--gold-dark);border-radius:99px;margin:0 auto 24px}
+.underline-box{display:flex;align-items:center;gap:10px;border-bottom:2.5px solid var(--gold-dark);padding:9px 4px;margin-bottom:18px;text-align:left;background:rgba(255,255,255,0.6);border-radius:10px 10px 0 0}
+.underline-box span{font-size:19px}
+.underline-in{border:0;background:transparent;width:100%;font:700 16.5px Manrope,sans-serif;color:#18181b;outline:none}
+.cont-btn{width:100%;border:0;background:#cbd5e1;color:#fff;font:800 15.5px Manrope,sans-serif;padding:14px;border-radius:14px;cursor:pointer;transition:all .25s;margin-bottom:14px}
+.cont-btn.ready{background:linear-gradient(135deg,#18181b,#27272a);color:var(--gold);box-shadow:0 8px 20px rgba(24,24,27,0.22);transform:translateY(-1px)}
+.help-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1.5px solid #e7e5e4;border-radius:99px;padding:9px 18px;font-size:13px;font-weight:700;color:#18181b;text-decoration:none;margin:0 auto;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.reg-box{background:#fff;border:1.5px solid #e7e5e4;border-radius:18px;padding:16px;text-align:left;margin-bottom:14px;box-shadow:0 10px 25px rgba(0,0,0,0.06)}
+.watermark{margin-top:20px;opacity:.45}
+.wm-title{font-size:21px;font-weight:800;letter-spacing:5px;color:#78716c;text-transform:uppercase}
+.wm-sub{font-size:10.5px;letter-spacing:1.5px;color:#78716c;margin-top:3px}
+.owner-link{background:none;border:0;color:#b45309;font:800 12.5px Manrope,sans-serif;text-decoration:underline;cursor:pointer;margin-top:10px}
 
-.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mute)}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1.5px solid var(--free-line);background:var(--free)}
-.legend i.b{background:var(--busy);border-color:var(--line)}.legend i.s{background:var(--sel);border-color:var(--sel)}.legend i.m{background:var(--acc);border-color:var(--acc)}
-.stu{padding:12px 0;border-top:1px solid var(--line)}
-.stu:first-of-type{border-top:0;padding-top:4px}
-.bar{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.notice-banner{background:var(--alert-bg);color:var(--alert-ink);padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
-.install-bar{background:linear-gradient(135deg,#3b4bd8,#2563eb);color:#fff;padding:11px 14px;border-radius:14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.badge{background:var(--warn);color:#fff;font-size:10px;padding:1px 5px;border-radius:99px;font-weight:800}
+/* ================= MAIN APP SHELL ================= */
+.main-wrap{padding-bottom:88px}
+.top-zone{background:linear-gradient(180deg,#fef08a 0%,#fefce8 68%,var(--bg) 100%);padding:12px 14px 8px}
+.lib-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.lib-logo{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#18181b;color:#facc15;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;border:2px solid #eab308;flex:none;box-shadow:0 3px 10px rgba(0,0,0,0.12)}
+.lib-title{font-size:16px;font-weight:800;color:#18181b;line-height:1.2}
+.lib-sub{font-size:11px;color:#713f12;font-weight:600}
+
+.cat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
+.cat-item{background:#fff;border:1.5px solid #e2e8f0;border-radius:15px;padding:8px 4px;text-align:center;cursor:pointer;transition:all .2s}
+.cat-item:active{transform:scale(0.94)}
+.cat-item.on{border-color:#eab308;background:#fefce8;box-shadow:0 4px 12px rgba(234,179,8,0.22);transform:translateY(-2px)}
+.cat-ico{font-size:20px;display:block;margin-bottom:2px}
+.cat-lbl{font-size:11px;font-weight:800;color:#18181b;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.sec{padding:0 14px}
+
+/* Hero Action Card */
+.hero-action{background:linear-gradient(135deg,#ffffff,#fefce8);border:1.5px solid #fde047;border-radius:18px;padding:14px;margin:6px 14px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 6px 16px rgba(234,179,8,0.12);position:relative}
+.new-badge{position:absolute;top:-9px;left:14px;background:#dc2626;color:#fff;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:6px;letter-spacing:.5px}
+.black-pill{background:#18181b;color:#facc15;border:0;font:800 13px Manrope,sans-serif;padding:10px 16px;border-radius:12px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,0.15)}
+
+/* Poster Carousel */
+.carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 14px 14px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.poster{flex:0 0 85%;scroll-snap-align:center;background:#fff;border-radius:20px;border:1.5px solid #e2e8f0;overflow:hidden;box-shadow:0 10px 24px rgba(15,23,42,0.08);transition:transform .2s}
+.poster-top{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 100%);color:#fff;padding:12px 14px;position:relative;overflow:hidden}
+.poster-top::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent);background-size:200% 100%;animation:shimmer 3s infinite}
+.poster-badge{background:#dc2626;color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;display:inline-block;margin-bottom:4px}
+.poster-h{font-size:17px;font-weight:800;line-height:1.15;margin:0}
+.poster-body{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.poster-list{list-style:none;padding:0;margin:0;font-size:11.5px;font-weight:600;color:#334155}
+.poster-list li{margin-bottom:4px;display:flex;align-items:center;gap:5px}
+.poster-list li::before{content:"✓";background:#22c55e;color:#fff;width:14px;height:14px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;flex:none}
+.poster-right{text-align:center;flex:none;width:102px}
+.poster-img{width:74px;height:74px;border-radius:14px;object-fit:cover;border:2px solid #facc15;margin:0 auto 4px;display:block;background:#f1f5f9}
+.price-box{background:#dc2626;color:#fff;border-radius:10px;padding:5px 6px;margin-top:4px}
+.price-big{font-size:19px;font-weight:800;line-height:1}
+.poster-foot{background:#18181b;color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between}
+.buy-btn{background:#facc15;color:#18181b;border:0;font:800 12px Manrope,sans-serif;padding:7px 14px;border-radius:99px;cursor:pointer}
+
+/* 6-Grid Free Tools */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.free-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.free-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:10px 6px;text-align:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,0.03);transition:transform .15s}
+.free-card:active{transform:scale(0.95)}
+.free-tag{background:var(--green-bg);color:var(--green);font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:99px;display:inline-block;margin-bottom:5px}
+.free-ico{font-size:22px;display:block;margin:2px 0 5px}
+.free-t{font-size:12px;font-weight:800;color:#18181b}
+.free-s{font-size:10px;color:var(--mute)}
+
+/* Dark Bar */
+.dark-bar{background:#18181b;color:#fff;border-radius:16px;padding:11px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 20px rgba(0,0,0,0.16)}
+.dark-bar-ico{width:36px;height:36px;border-radius:10px;background:rgba(250,204,21,0.18);color:#facc15;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.dark-btn{background:#facc15;color:#18181b;border:0;font:800 12.5px Manrope,sans-serif;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+
+/* Digital ID Card */
+.id-card{background:linear-gradient(135deg,#18181b 0%,#27272a 100%);color:#fff;border-radius:18px;padding:14px;margin-bottom:12px;border:1.5px solid #eab308;box-shadow:0 10px 24px rgba(0,0,0,0.16);position:relative;overflow:hidden}
+.id-card::before{content:"";position:absolute;right:-25px;top:-25px;width:110px;height:110px;border-radius:50%;background:rgba(250,204,21,0.1)}
+
+/* Cards & Controls */
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.02)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.big{font-size:22px;font-weight:800}
+.mute{color:var(--mute);font-size:12px}
+.btn{border:0;background:#18181b;color:#fff;font:700 13px Manrope,sans-serif;padding:9px 14px;border-radius:11px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:transform .12s}
+.btn:active{transform:scale(0.96)}
+.btn.gold{background:#facc15;color:#18181b;font-weight:800}
+.btn.green{background:#16a34a;color:#fff;font-weight:800}
+.btn.alt{background:transparent;color:#18181b;border:1.5px solid #cbd5e1}
+.btn.danger{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.btn.sm{padding:6px 10px;font-size:11.5px}
+.in{display:block;width:100%;margin:4px 0 10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:#f8fafc;color:var(--ink);font:500 14px Manrope,sans-serif}
+.pill{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--green-bg);color:var(--green);white-space:nowrap}
+.pill.due{background:#fee2e2;color:var(--red)}
+.pill.live{background:#fef08a;color:#854d0e}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.paper-card{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:6px}
-.todo-item{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-.todo-item.done span{text-decoration:line-through;color:var(--mute)}
-.img-prev{width:70px;height:70px;border-radius:12px;object-fit:cover;border:1.5px solid var(--acc);margin-bottom:8px;display:block}
-.banner-prev{width:100%;height:90px;border-radius:10px;object-fit:cover;border:1.5px solid var(--acc);margin-bottom:8px;display:block}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;max-width:90%;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.stu{padding:11px 0;border-top:1px solid var(--line)}
+.stu:first-of-type{border-top:0;padding-top:2px}
+.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fef08a;color:#18181b;display:flex;align-items:center;justify-content:center;font-weight:800;border:2px solid #eab308;flex:none}
+.img-prev{width:64px;height:64px;border-radius:12px;object-fit:cover;border:1.5px solid #eab308;margin-bottom:8px;display:block}
+
+/* Animated Floor Plan */
+.shifts{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.shifts button{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 12px Manrope,sans-serif;padding:6px 11px;border-radius:99px;cursor:pointer}
+.shifts button.on{border-color:#18181b;background:#18181b;color:#facc15}
+.plan{width:100%;height:auto;display:block;border-radius:14px}
+.room{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}
+.aisle{fill:#e2e8f0;opacity:.5}
+.fx{fill:#fff;stroke:#cbd5e1;stroke-width:1.5}
+.ac-wave{stroke:#3b82f6;stroke-width:1.5;fill:none;animation:acWave 2s infinite}
+.tag{font:700 9.5px Manrope,sans-serif;fill:#475569;text-anchor:middle}
+.d{fill:var(--free);stroke:var(--free-line);stroke-width:1.5;transition:all .2s}
+.c{fill:var(--free);stroke:var(--free-line);stroke-width:1.5}
+.t{font:800 11.5px Manrope,sans-serif;fill:#18181b;text-anchor:middle;pointer-events:none}
+.b .d,.b .c{fill:var(--busy);stroke:#cbd5e1}.b .t{fill:#94a3b8}
+.m .d,.m .c{fill:#18181b;stroke:#18181b}.m .t{fill:#facc15}
+.s .d,.s .c{fill:#facc15;stroke:#eab308}.s .t{fill:#18181b}
+g[data-a]{cursor:pointer}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;border:1px solid var(--free-line);background:var(--free)}
+.legend i.b{background:var(--busy);border-color:#cbd5e1}.legend i.s{background:#facc15}.legend i.m{background:#18181b}
+
+/* UPI Payment Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,0.68);backdrop-filter:blur(4px);z-index:120;display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.modal-box{background:#fff;width:100%;max-width:460px;border-radius:24px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,0.3);text-align:center}
+.qr-frame{width:176px;height:176px;margin:10px auto;padding:10px;border:2px dashed #eab308;border-radius:16px;background:#fefce8;display:flex;align-items:center;justify-content:center}
+.upi-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.upi-btn{border:1.5px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:9px 4px;font:800 12px Manrope,sans-serif;color:#18181b;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px}
+
+/* Fixed Bottom Nav */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:50;box-shadow:0 -4px 16px rgba(0,0,0,0.04)}
+.bnav button{border:0;background:none;color:#64748b;font:700 10.5px Manrope,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;position:relative;padding:2px 0}
+.bnav button.on{color:#18181b}
+.bnav-ico{font-size:19px;line-height:1.1}
+.bnav-center{background:#18181b;color:#facc15;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;margin-top:-15px;box-shadow:0 4px 12px rgba(0,0,0,0.22);border:2.5px solid #fff}
+.new-pill{position:absolute;top:-8px;background:#dc2626;color:#fff;font-size:8px;font-weight:800;padding:1px 5px;border-radius:4px}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#18181b;color:#facc15;padding:10px 16px;border-radius:12px;font-weight:700;font-size:13px;max-width:90%;opacity:0;pointer-events:none;transition:opacity .2s;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.2)}
 #toast.show{opacity:1}
 </style>
 </head>
 <body>
+<canvas id="confetti"></canvas>
 <div id="app"></div>
-<div id="toast" role="status"></div>
+<div id="toast"></div>
 <script>
 var SH=[["morning","Subah","6–12"],["afternoon","Dopahar","12–6"],["evening","Shaam","6–11"],["full","Full day","6–11"]];
 var NAME={morning:"Subah",afternoon:"Dopahar",evening:"Shaam",full:"Full day"};
-var PRICE={morning:500,afternoon:500,evening:500,full:600},REG=100,N=30;
-var KEY="slib_v5",NKEY="slib_notices_v3",CKEY="slib_cfg_v2",PKEY="slib_papers_v2",TKEY="slib_todos_v2";
+var KEY="slib_v10",NKEY="slib_notices_v8",CKEY="slib_cfg_v7",PKEY="slib_papers_v7",TKEY="slib_todos_v7";
 
 var defaultCfg={
   libName:"Saraswati Self Study Library",
-  tagline:"Peaceful AC Hall · Free High-Speed Wi-Fi · Daily E-Papers",
+  tagline:"Village of Knowledge · AC Study Hall",
+  ownerPhone:"+91 9811100000",
+  upiId:"library@upi",
   wifi:"Library_5G / Pass: study2026",
+  totalSeats:30,
+  seatLabel:"Cabin #",
+  regFee:100,
+  pMorning:500,
+  pAfternoon:500,
+  pEvening:500,
+  pFull:600,
   logo:"",
   banner:""
 };
@@ -136,49 +233,65 @@ var seed=[
 ];
 
 var defaultNotices=[
-  {id:101,type:"New Job",title:"SSC CGL 2026 Notification Out",date:"Last Date: 25 Dec 2026",desc:"Total 14,500+ posts. Graduate pass apply kar sakte hain. Official website ssc.gov.in par form bharein."},
-  {id:102,type:"Exam Date",title:"Railway NTPC CBT-1 Exam Date",date:"Exam: 15 Jan 2027 se shuru",desc:"Admit card exam se 4 din pehle download hoga. Apna city intimation check karein."},
-  {id:103,type:"Library Notice",title:"Sunday Special Current Affairs Test",date:"Is Ravivar, Subah 10 Baje",desc:"Sabhi shift ke students ke liye free mock test hall mein rakha gaya hai."}
+  {id:101,type:"Library Notice",title:"Sunday Special Current Affairs Mock Test",date:"Is Ravivar, Subah 10 Baje",desc:"Sabhi shift ke students ke liye free offline test hall mein hoga."}
 ];
 
 var defaultPapers=[
-  {id:1,lang:"Hindi",name:"Dainik Jagran (दैनिक जागरण)",tag:"National & State E-Paper",url:"https://epaper.jagran.com/"},
-  {id:2,lang:"Hindi",name:"Hindustan (हिन्दुस्तान)",tag:"Daily Hindi E-Paper",url:"https://epaper.livehindustan.com/"},
-  {id:3,lang:"Hindi",name:"Dainik Bhaskar (दैनिक भास्कर)",tag:"Hindi News & Editorial",url:"https://epaper.bhaskar.com/"},
-  {id:4,lang:"Hindi",name:"Prabhat Khabar (प्रभात खबर)",tag:"Jharkhand / Bihar Special",url:"https://epaper.prabhatkhabar.com/"},
-  {id:5,lang:"English",name:"The Hindu",tag:"UPSC & SSC Editorial Best",url:"https://epaper.thehindu.com/"},
-  {id:6,lang:"English",name:"The Indian Express",tag:"Explained & Current Affairs",url:"https://epaper.indianexpress.com/"},
-  {id:7,lang:"English",name:"The Times of India",tag:"National English Daily",url:"https://epaper.indiatimes.com/"},
-  {id:8,lang:"Magazines",name:"PIB & Yojana / Kurukshetra",tag:"Govt Schemes & Current Affairs",url:"https://pib.gov.in/"}
+  {id:1,lang:"Hindi",name:"Dainik Jagran",tag:"National & State E-Paper",url:"https://epaper.jagran.com/"},
+  {id:2,lang:"Hindi",name:"Hindustan",tag:"Daily Hindi E-Paper",url:"https://epaper.livehindustan.com/"},
+  {id:3,lang:"Hindi",name:"Dainik Bhaskar",tag:"Hindi News & Editorial",url:"https://epaper.bhaskar.com/"},
+  {id:4,lang:"Hindi",name:"Prabhat Khabar",tag:"Jharkhand / Bihar Special",url:"https://epaper.prabhatkhabar.com/"},
+  {id:5,lang:"English",name:"The Hindu",tag:"UPSC & SSC Editorial",url:"https://epaper.thehindu.com/"},
+  {id:6,lang:"English",name:"The Indian Express",tag:"Explained & Current Affairs",url:"https://epaper.indianexpress.com/"}
 ];
 
 function getStore(k,def){try{var d=JSON.parse(localStorage.getItem(k));if(d)return d}catch(e){}return def}
-var cfg=getStore(CKEY,defaultCfg);
+var cfg=Object.assign({},defaultCfg,getStore(CKEY,{}));
 var students=getStore(KEY,seed.map(function(x,i){return{id:i+1,n:x[0],ph:"98111000"+(i<9?"0":"")+(i+1),s:x[1],sh:x[2],paid:!!x[3],exam:x[4],addr:x[5],photo:x[6],nw:false}}));
 var notices=getStore(NKEY,defaultNotices);
 var papers=getStore(PKEY,defaultPapers);
 var todos=getStore(TKEY,[{id:1,txt:"Daily Newspaper Editorial Padhna",done:false},{id:2,txt:"Maths 50 Questions Practice",done:false}]);
 
-var uid=null,role="student",view="morning",paperFilter="All",pick=null,info=null,ed=null,rm=null,am="login",inAt=null,baseMin=150,streak=6;
-var pomoSec=25*60,pomoRun=false,tempRegPhoto="",deferredPrompt=null;
-var app=document.getElementById("app"),tt;
+var liveAutoJobs=[
+  {type:"Auto Live",title:"SSC CGL / CHSL / GD Latest Recruitment & Exam Calendar",date:"Live Official Portal",desc:"SSC ki sabhi nayi bharti, admit card aur exam dates seedha check karein.",url:"https://ssc.gov.in/"},
+  {type:"Auto Live",title:"Railway RRB NTPC, Group D & ALP Notifications",date:"Live Railway Board",desc:"Indian Railways ki latest vacancy aur CBT exam city slip.",url:"https://www.rrbcdg.gov.in/"},
+  {type:"Auto Live",title:"Sarkari Result — All India Latest Jobs & Admit Cards",date:"Updated Every Hour",desc:"UP, Bihar, Jharkhand, MP aur Central Govt ke sabhi naye forms.",url:"https://www.sarkariresult.com/"}
+];
+var feedLoading=false;
 
-window.addEventListener("beforeinstallprompt",function(e){
-  e.preventDefault();
-  deferredPrompt=e;
-  render();
-});
-
-function save(){
-  try{
-    localStorage.setItem(KEY,JSON.stringify(students));
-    localStorage.setItem(NKEY,JSON.stringify(notices));
-    localStorage.setItem(CKEY,JSON.stringify(cfg));
-    localStorage.setItem(PKEY,JSON.stringify(papers));
-    localStorage.setItem(TKEY,JSON.stringify(todos));
-  }catch(e){toast("Storage full! Chhoti size ki photo chunein.")}
+function fetchAutoJobs(){
+  feedLoading=true;
+  var rssUrl=encodeURIComponent("https://news.google.com/rss/search?q=sarkari+naukri+OR+ssc+exam+date+OR+railway+vacancy+india&hl=en-IN&gl=IN&ceid=IN:en");
+  fetch("https://api.rss2json.com/v1/api.json?rss_url="+rssUrl)
+    .then(function(r){return r.json()})
+    .then(function(data){
+      feedLoading=false;
+      if(data && data.items && data.items.length){
+        var fetched=data.items.slice(0,10).map(function(item){
+          var pub=(item.pubDate||"").split(" ")[0]||"Latest";
+          return {type:"Auto Job Alert",title:item.title,date:"Published: "+pub,desc:"Source: "+(item.author||"Govt Job Feed")+" — Apply/Details ke liye click karein.",url:item.link};
+        });
+        liveAutoJobs=fetched.concat(liveAutoJobs.slice(0,3));
+        render();
+      }
+    }).catch(function(){feedLoading=false});
 }
 
+var uid=null,isOwner=false,authStep="phone",authPhone="",tab="home",view="morning",paperFilter="All",pick=null,info=null,ed=null,rm=null,inAt=null,baseMin=150;
+var pomoSec=25*60,pomoRun=false,tempRegPhoto="",deferredPrompt=null,payModal=null;
+var app=document.getElementById("app"),tt;
+
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e;render()});
+function getPrice(sh){return sh==="morning"?+cfg.pMorning:(sh==="afternoon"?+cfg.pAfternoon:(sh==="evening"?+cfg.pEvening:+cfg.pFull))}
+function totalN(){return Math.max(6,Math.min(120,+cfg.totalSeats||30))}
+function sLabel(num){return (cfg.seatLabel||"Cabin #")+num}
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(students));localStorage.setItem(NKEY,JSON.stringify(notices));
+    localStorage.setItem(CKEY,JSON.stringify(cfg));localStorage.setItem(PKEY,JSON.stringify(papers));
+    localStorage.setItem(TKEY,JSON.stringify(todos));
+  }catch(e){toast("Storage full! Chhoti photo chunein.")}
+}
 function me(){return students.find(function(x){return x.id===uid})}
 function ov(a,b){return a==="full"||b==="full"||a===b}
 function who(seat,sh,skip){return students.find(function(x){return x.s===seat&&x.id!==skip&&ov(x.sh,sh)})}
@@ -188,6 +301,24 @@ function fmt(m){return Math.floor(m/60)+"h "+String(Math.floor(m%60)).padStart(2
 function fmtPomo(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function todayMin(){return baseMin+(inAt?(Date.now()-inAt)/60000:0)}
 
+// Confetti Celebration Animation
+function fireConfetti(){
+  var c=document.getElementById("confetti"),ctx=c.getContext("2d");
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  var pcs=[],cols=["#facc15","#dc2626","#16a34a","#3b82f6","#a855f7"];
+  for(var i=0;i<65;i++)pcs.push({x:c.width/2,y:c.height/2,vx:(Math.random()-0.5)*14,vy:(Math.random()-0.7)*14,sz:Math.random()*7+4,col:cols[i%cols.length],a:1});
+  function step(){
+    ctx.clearRect(0,0,c.width,c.height);
+    var alive=false;
+    pcs.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=0.35;p.a-=0.018;
+      if(p.a>0){alive=true;ctx.globalAlpha=p.a;ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,p.sz,p.sz)}
+    });
+    if(alive)requestAnimationFrame(step);else ctx.clearRect(0,0,c.width,c.height);
+  }
+  step();
+}
+
 function readImage(file,maxW,cb){
   if(!file)return;
   var r=new FileReader();
@@ -196,8 +327,7 @@ function readImage(file,maxW,cb){
     img.onload=function(){
       var c=document.createElement("canvas"),w=img.width,h=img.height;
       if(w>maxW){h*=maxW/w;w=maxW}
-      c.width=w;c.height=h;
-      c.getContext("2d").drawImage(img,0,0,w,h);
+      c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);
       cb(c.toDataURL("image/jpeg",0.78));
     };
     img.src=e.target.result;
@@ -205,48 +335,117 @@ function readImage(file,maxW,cb){
   r.readAsDataURL(file);
 }
 
-function defaultBannerGraphic(){
-  return '<div class="hero-default">'+
-    '<svg width="100%" height="110" viewBox="0 0 500 110" preserveAspectRatio="xMidYMid slice">'+
-      '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b4bd8"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient></defs>'+
-      '<rect width="500" height="110" fill="url(#g1)"/>'+
-      '<circle cx="430" cy="20" r="65" fill="#ffffff" opacity="0.06"/>'+
-      '<circle cx="70" cy="95" r="50" fill="#ffb703" opacity="0.12"/>'+
-      '<g transform="translate(330,18)" opacity="0.9">'+
-        '<rect x="0" y="45" width="130" height="10" rx="3" fill="#f59e0b"/>'+
-        '<rect x="10" y="15" width="14" height="30" rx="2" fill="#38bdf8"/>'+
-        '<rect x="27" y="10" width="16" height="35" rx="2" fill="#f43f5e"/>'+
-        '<rect x="46" y="18" width="14" height="27" rx="2" fill="#34d399"/>'+
-        '<rect x="64" y="12" width="18" height="33" rx="2" fill="#fbbf24"/>'+
-        '<path d="M95 45 L105 18 L115 45 Z" fill="#e2e8f0"/>'+
-        '<circle cx="105" cy="14" r="5" fill="#fde047"/>'+
-      '</g>'+
-      '<text x="20" y="42" fill="#ffffff" font-family="Manrope,sans-serif" font-weight="800" font-size="15">FOCUS · DISCIPLINE · SUCCESS</text>'+
-      '<text x="20" y="62" fill="#cbd5e1" font-family="Manrope,sans-serif" font-weight="600" font-size="11.5">AC Study Cabins · High-Speed Wi-Fi · Peaceful Hall</text>'+
-    '</svg>'+
-  '</div>';
-}
-
-function brandHeader(){
-  var isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
-  var installHtml=(!isStandalone && deferredPrompt)?
-    '<div class="install-bar"><div><div style="font-weight:800;font-size:14px">📲 Phone mein App Install Karein</div><div style="font-size:12px;opacity:.9">Bina Play Store ke home screen par icon lagayein</div></div><button class="btn sm" style="background:#fff;color:#141a33" data-a="install_pwa">Install App</button></div>':'';
-
-  var bannerHtml=cfg.banner?'<img class="hero-img" src="'+cfg.banner+'" alt="Library Hall">':defaultBannerGraphic();
-  var logoHtml=cfg.logo?'<img class="logo" src="'+cfg.logo+'" alt="Logo">':'<div class="logo">🏛️</div>';
-  return installHtml+'<div class="hero-wrap">'+bannerHtml+
-    '<div class="brand-bar">'+logoHtml+
-      '<div style="flex:1;min-width:0"><h1>'+esc(cfg.libName)+'</h1>'+
-      '<div class="mute" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(cfg.tagline)+'</div></div>'+
+// UPI Payment Modal (PhonePe / GPay / Paytm + Dynamic QR Code)
+function renderPayModal(){
+  if(!payModal)return '';
+  var upiLink='upi://pay?pa='+encodeURIComponent(cfg.upiId||'library@upi')+'&pn='+encodeURIComponent(cfg.libName)+'&am='+payModal.amt+'&cu=INR&tn='+encodeURIComponent(payModal.note);
+  var qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(upiLink);
+  return '<div class="modal-bg anim-pop" data-a="close_pay">'+
+    '<div class="modal-box" onclick="event.stopPropagation()">'+
+      '<div class="row"><span class="pill live">100% SECURE UPI</span><button class="btn sm alt" data-a="close_pay">✕</button></div>'+
+      '<h2 style="margin:8px 0 2px;font-size:18px">'+esc(payModal.title)+'</h2>'+
+      '<div class="mute">'+esc(payModal.note)+'</div>'+
+      '<div class="big" style="color:#16a34a;margin:6px 0">₹'+payModal.amt+'/-</div>'+
+      '<div class="qr-frame"><img src="'+qrUrl+'" alt="UPI QR" style="width:150px;height:150px;border-radius:8px"></div>'+
+      '<div class="mute">Scan QR or Tap App to Pay (UPI: <b>'+esc(cfg.upiId)+'</b>)</div>'+
+      '<div class="upi-apps">'+
+        '<a class="upi-btn" href="'+upiLink+'"><span>🟣</span>PhonePe</a>'+
+        '<a class="upi-btn" href="'+upiLink+'"><span>🔵</span>GPay</a>'+
+        '<a class="upi-btn" href="'+upiLink+'"><span>🩵</span>Paytm</a>'+
+      '</div>'+
+      '<button class="btn green" style="width:100%;padding:12px;font-size:14px" data-a="confirm_pay">✅ Payment Done (Verify & Continue)</button>'+
     '</div></div>';
 }
 
-function topNav(){
-  return '<div class="seg">'+
-    '<button data-a="role" data-v="student" class="'+(role==="student"?"on":"")+'">Student</button>'+
-    '<button data-a="role" data-v="papers" class="'+(role==="papers"?"on":"")+'">E-Paper & Study</button>'+
-    '<button data-a="role" data-v="alerts" class="'+(role==="alerts"?"on":"")+'">Jobs/Exam <span class="badge">'+notices.length+'</span></button>'+
-    '<button data-a="role" data-v="owner" class="'+(role==="owner"?"on":"")+'">Owner</button>'+
+// 1. LOGIN & REGISTRATION SCREEN
+function authScreen(){
+  var logoHtml=cfg.logo?'<img src="'+cfg.logo+'" alt="Logo">':'<span class="auth-logo-txt">🏛️</span>';
+  var topJob=liveAutoJobs[0]||{title:"SSC & Railway Live Job Alerts",date:"Auto Updated"};
+  var cleanPhone=authPhone.replace(/\D/g,"");
+  var isReady=cleanPhone.length===10;
+
+  var h='<div class="auth-screen anim-up"><div>'+
+    '<div class="auth-logo-wrap pulse-gold float-ico">'+logoHtml+'</div>'+
+    '<p class="auth-sub">Enter your</p>'+
+    '<h1 class="auth-title">mobile number to continue</h1>'+
+    '<div class="gold-dash"></div>';
+
+  if(authStep==="phone"){
+    h+='<div class="underline-box"><span>👤</span>'+
+         '<input id="auth_ph" class="underline-in" inputmode="numeric" maxlength="10" placeholder="Enter 10 digit mobile number" value="'+esc(cleanPhone)+'">'+
+       '</div>'+
+       '<button id="cont_btn" class="cont-btn '+(isReady?'ready':'')+'" data-a="auth_next">Continue</button>'+
+       '<div class="mute" style="margin-bottom:14px">Demo Login: <b>9811100001</b> (Ya naya number daal kar register karein)</div>';
+  } else {
+    h+='<div class="reg-box anim-pop">'+
+         '<div class="row" style="margin-bottom:8px"><b style="font-size:15px">Naya Student Registration</b><button class="btn sm alt" data-a="auth_back">← Change No.</button></div>'+
+         '<div class="mute" style="margin-bottom:10px">Mobile: <b>+91 '+esc(cleanPhone)+'</b> (Naya Account)</div>'+
+         '<label class="mute">Apni Photo Lagayein (Optional)</label>'+
+         (tempRegPhoto?'<img src="'+tempRegPhoto+'" class="img-prev">':'')+
+         '<input type="file" accept="image/*" class="in" data-img="reg">'+
+         '<label class="mute">Poora Naam *</label><input id="rn" class="in" placeholder="Jaise: Amit Kumar">'+
+         '<label class="mute">Kis Exam ki Taiyari? *</label><select id="rex" class="in"><option>SSC (CGL / CHSL / GD)</option><option>Railway (NTPC / Group D)</option><option>UPSC / State PCS</option><option>Banking (IBPS / SBI)</option><option>Police / Defence</option><option>NEET / JEE / College</option></select>'+
+         '<label class="mute">Pata / Address *</label><input id="rad" class="in" placeholder="Jaise: Chandankiyari, Bokaro">'+
+         '<button class="cont-btn ready" style="margin-bottom:0" data-a="open_reg_pay">Pay ₹'+cfg.regFee+' via UPI & Register →</button>'+
+       '</div>';
+  }
+
+  h+='<a class="help-pill" href="tel:'+esc(cfg.ownerPhone)+'">📞 Need help? Call '+esc(cfg.ownerPhone)+'</a>'+
+     '<div><button class="owner-link" data-a="owner_enter">👨‍💼 Library Owner Dashboard Kholein →</button></div>'+
+  '</div>';
+
+  h+='<div>'+
+    '<div class="watermark"><div class="wm-title">'+esc(cfg.libName.split(" ")[0])+'</div><div class="wm-sub">— '+esc(cfg.tagline)+' —</div></div>'+
+    '<div class="dark-bar" style="margin-top:16px;text-align:left">'+
+      '<div style="display:flex;align-items:center;gap:10px;min-width:0"><div class="dark-bar-ico">🔔</div>'+
+        '<div style="min-width:0"><div style="font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(topJob.title)+'</div>'+
+        '<div style="font-size:11px;color:#94a3b8">'+esc(topJob.date)+'</div></div></div>'+
+      (deferredPrompt?'<button class="dark-btn" data-a="install_pwa">Install App</button>':'<span class="pill live">AUTO LIVE</span>')+
+    '</div>'+
+  '</div></div>'+renderPayModal();
+  return h;
+}
+
+// 2. MAIN APP HEADER & TABS
+function topHeader(){
+  var logoEl=cfg.logo?'<img class="lib-logo" src="'+cfg.logo+'">':'<div class="lib-logo">🏛️</div>';
+  var totalAlerts=liveAutoJobs.length+notices.length;
+  return '<div class="top-zone">'+
+    '<div class="lib-head"><div style="display:flex;align-items:center;gap:10px;min-width:0">'+logoEl+
+      '<div style="min-width:0"><div class="lib-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(cfg.libName)+'</div>'+
+      '<div class="lib-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(cfg.tagline)+'</div></div></div>'+
+      '<button class="btn sm alt" data-a="out">Logout</button></div>'+
+    '<div class="cat-row">'+
+      '<div class="cat-item '+(tab==="home"?"on":"")+'" data-a="tab" data-v="home"><span class="cat-ico">🏛️</span><span class="cat-lbl">Library</span></div>'+
+      '<div class="cat-item '+(tab==="seats"?"on":"")+'" data-a="tab" data-v="seats"><span class="cat-ico">💺</span><span class="cat-lbl">Book Seat</span></div>'+
+      '<div class="cat-item '+(tab==="papers"?"on":"")+'" data-a="tab" data-v="papers"><span class="cat-ico">📰</span><span class="cat-lbl">E-Papers</span></div>'+
+      '<div class="cat-item '+(tab==="alerts"?"on":"")+'" data-a="tab" data-v="alerts"><span class="cat-ico">📢</span><span class="cat-lbl">Jobs ('+totalAlerts+')</span></div>'+
+    '</div></div>';
+}
+
+function posterCarousel(){
+  var hallImg=cfg.banner||"data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fef08a"/><text x="50" y="62" font-size="48" text-anchor="middle">📚</text></svg>');
+  return '<div class="carousel">'+
+    '<div class="poster">'+
+      '<div class="poster-top"><span class="poster-badge">SPECIAL OFFER</span><div class="poster-h">FULL DAY AC CABIN</div></div>'+
+      '<div class="poster-body">'+
+        '<ul class="poster-list"><li>Reserved Personal Desk</li><li>High-Speed 5G Wi-Fi</li><li>Daily Hindi/Eng E-Paper</li><li>RO Cold Water & Peaceful</li><li>Free Sunday Mock Test</li></ul>'+
+        '<div class="poster-right"><img class="poster-img" src="'+hallImg+'">'+
+          '<div class="price-box"><div style="font-size:9px;font-weight:700">MONTHLY FEE</div><div class="price-big">₹'+cfg.pFull+'/-</div></div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="poster-foot"><span style="font-size:11px;color:#cbd5e1">Reg. Fee: ₹'+cfg.regFee+' (One-Time)</span><button class="buy-btn" data-a="tab" data-v="seats">Book Seat →</button></div>'+
+    '</div>'+
+    '<div class="poster">'+
+      '<div class="poster-top" style="background:linear-gradient(135deg,#064e3b,#047857)"><span class="poster-badge" style="background:#facc15;color:#18181b">FLEXIBLE SHIFTS</span><div class="poster-h">MORNING / EVENING</div></div>'+
+      '<div class="poster-body">'+
+        '<ul class="poster-list"><li>Subah (6 AM – 12 PM)</li><li>Dopahar (12 PM – 6 PM)</li><li>Shaam (6 PM – 11 PM)</li><li>SSC / Railway / UPSC Focus</li><li>CCTV & Power Backup</li></ul>'+
+        '<div class="poster-right"><div class="poster-img" style="display:flex;align-items:center;justify-content:center;font-size:38px">🎯</div>'+
+          '<div class="price-box"><div style="font-size:9px;font-weight:700">STARTING AT</div><div class="price-big">₹'+cfg.pMorning+'/-</div></div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="poster-foot"><span style="font-size:11px;color:#cbd5e1">'+totalN()+' Total Cabins</span><button class="buy-btn" data-a="tab" data-v="seats">Check Map →</button></div>'+
+    '</div>'+
   '</div>';
 }
 
@@ -257,232 +456,223 @@ function shiftBar(){
 }
 
 function plan(own){
-  var g="",r,c,i,x,y,w,k;
-  for(r=0;r<5;r++)for(c=0;c<6;c++){
-    i=r*6+c+1;
-    x=c<3?16+c*48:186+(c-3)*48;
-    y=56+r*56;
-    w=who(i,view);k="";
+  var total=totalN(),rows=Math.ceil(total/6),svgH=85+rows*56,aisleH=rows*56+5,g="",r,c,i,x,y,w,k;
+  for(r=0;r<rows;r++)for(c=0;c<6;c++){
+    i=r*6+c+1;if(i>total)break;
+    x=c<3?16+c*48:186+(c-3)*48;y=56+r*56;w=who(i,view);k="";
     if(w)k=(!own&&w.id===uid)?"m":"b";else if(!own&&pick===i)k="s";
-    g+='<g class="'+k+'" data-a="seat" data-v="'+i+'" tabindex="0" role="button">'+
-       '<rect class="d" x="'+x+'" y="'+y+'" width="42" height="28" rx="6"/>'+
-       '<rect class="desk-top" x="'+(x+3)+'" y="'+(y+2)+'" width="36" height="5" rx="2"/>'+
-       '<rect class="c" x="'+(x+12)+'" y="'+(y+31)+'" width="18" height="9" rx="4.5"/>'+
-       '<text class="t" x="'+(x+21)+'" y="'+(y+19)+'">'+i+'</text></g>';
+    g+='<g class="'+k+'" data-a="seat" data-v="'+i+'"><rect class="d" x="'+x+'" y="'+y+'" width="42" height="28" rx="6"/><rect class="c" x="'+(x+12)+'" y="'+(y+31)+'" width="18" height="9" rx="4.5"/><text class="t" x="'+(x+21)+'" y="'+(y+19)+'">'+i+'</text></g>';
   }
-  return '<svg class="plan" viewBox="0 0 340 365">'+
-    '<rect class="room" x="3" y="3" width="334" height="359" rx="16"/>'+
-    '<rect class="aisle" x="161" y="48" width="18" height="285" rx="6"/>'+
-    '<text class="tag" x="170" y="195" transform="rotate(-90 170 195)" opacity="0.6">WALKWAY</text>'+
-    '<rect class="fx" x="16" y="12" width="76" height="26" rx="6"/>'+
-    '<text class="tag" x="54" y="28">🖥️ Counter</text>'+
-    '<rect class="ac-box" x="115" y="12" width="90" height="22" rx="5"/>'+
-    '<text class="tag" x="160" y="26">❄️ Central AC</text>'+
-    '<rect class="water-box" x="225" y="12" width="98" height="26" rx="6"/>'+
-    '<text class="tag" x="274" y="28">💧 RO Water</text>'+
-    '<path class="gate" d="M135 359h70"/>'+
-    '<text class="tag" x="170" y="349">🚪 Main Entrance</text>'+
-    g+'</svg>';
+  return '<svg class="plan" viewBox="0 0 340 '+svgH+'"><rect class="room" x="3" y="3" width="334" height="'+(svgH-6)+'" rx="16"/><rect class="aisle" x="161" y="48" width="18" height="'+aisleH+'" rx="6"/>'+
+    '<rect class="fx" x="16" y="12" width="76" height="26" rx="6"/><text class="tag" x="54" y="28">🖥️ Counter</text>'+
+    '<rect class="fx" x="115" y="12" width="90" height="22" rx="5"/><text class="tag" x="160" y="26">❄️ Central AC</text>'+
+    '<path class="ac-wave" d="M135 38 Q145 43 155 38 T175 38 T185 38"/>'+
+    '<rect class="fx" x="225" y="12" width="98" height="26" rx="6"/><text class="tag" x="274" y="28">💧 RO Water</text>'+
+    '<text class="tag" x="170" y="'+(svgH-16)+'">🚪 Main Gate</text>'+g+'</svg>';
 }
 
-function legend(own){
-  return '<div class="legend"><span><i></i>Khali Cabin</span><span><i class="b"></i>Booked</span>'+(own?'':'<span><i class="s"></i>Selected</span><span><i class="m"></i>Aapki Seat</span>')+'</div>';
-}
+function legend(own){return '<div class="legend"><span><i></i>Khali</span><span><i class="b"></i>Booked</span>'+(own?'':'<span><i class="s"></i>Selected</span><span><i class="m"></i>Aapki Seat</span>')+'</div>'}
+function avatarHtml(u){return u.photo?'<img class="avatar" src="'+u.photo+'">':'<div class="avatar">'+esc((u.n||"S").charAt(0).toUpperCase())+'</div>'}
 
-function avatarHtml(u){
-  if(u.photo)return '<img class="avatar" src="'+u.photo+'" alt="Photo">';
-  return '<div class="avatar">'+esc((u.n||"S").charAt(0).toUpperCase())+'</div>';
-}
-
-function auth(){
-  var h='';
-  if(notices.length){
-    h+='<div class="notice-banner" data-a="role" data-v="alerts"><span>🔔 Latest: '+esc(notices[0].title)+'</span><span>Dekhein →</span></div>';
+function homeView(){
+  var u=me(),topJob=liveAutoJobs[0]||{title:"SSC CGL & Railway Alerts",date:"Live Updates"};
+  var h='<div class="anim-up">';
+  if(u){
+    // Digital Student ID Card with QR & Receipt
+    var idQr='https://api.qrserver.com/v1/create-qr-code/?size=90x90&data='+encodeURIComponent("ID:"+u.id+"|"+u.n+"|"+u.ph);
+    h+='<div class="sec"><div class="id-card">'+
+       '<div class="row"><div style="display:flex;align-items:center;gap:10px">'+avatarHtml(u)+
+         '<div><span style="font-size:10px;color:#facc15;font-weight:800;letter-spacing:1px">DIGITAL STUDENT ID CARD</span>'+
+         '<div style="font-weight:800;font-size:17px">'+esc(u.n)+'</div>'+
+         '<div style="font-size:12px;color:#cbd5e1">🎯 '+esc(u.exam)+' · 📞 '+esc(u.ph)+'</div></div></div>'+
+         '<img src="'+idQr+'" style="width:46px;height:46px;border-radius:8px;background:#fff;padding:2px">'+
+       '</div>'+
+       '<div class="row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.12)">'+
+         '<div><span style="font-size:11px;color:#94a3b8">Seat: </span><b style="color:#facc15">'+(u.s?esc(sLabel(u.s))+' ('+NAME[u.sh]+')':'Not Booked')+'</b></div>'+
+         (u.s?'<span class="pill '+(u.paid?"":"due")+'">'+(u.paid?"FEES PAID":"FEES DUE")+'</span>':'')+
+       '</div>'+
+       '<div class="row" style="margin-top:10px">'+
+         '<div><div style="font-size:11px;color:#cbd5e1">Aaj Padhai: <b id="hrs" style="color:#fff">'+fmt(todayMin())+'</b></div><div style="font-size:11px;color:#94a3b8">📶 Wi-Fi: '+esc(cfg.wifi)+'</div></div>'+
+         '<button class="btn sm '+(inAt?"danger":"gold")+'" data-a="io">'+(inAt?"Exit Karo":"QR Check-In")+'</button>'+
+       '</div>'+
+       (u.s && !u.paid?'<button class="btn green" style="width:100%;margin-top:10px" data-a="open_fee_pay">💳 Pay Monthly Fee ₹'+getPrice(u.sh)+' (UPI / QR)</button>':'')+
+       (u.s && u.paid?'<button class="btn sm gold" style="width:100%;margin-top:10px" data-a="wa_receipt">📲 Download / Share Fee Receipt on WhatsApp</button>':'')+
+    '</div></div>';
   }
-  h+='<div class="seg"><button data-a="am" data-v="login" class="'+(am==="login"?"on":"")+'">Student Login</button><button data-a="am" data-v="reg" class="'+(am==="reg"?"on":"")+'">Naya Registration</button></div><div class="card">';
-  if(am==="login"){
-    h+='<label class="mute" for="lp">Registered Phone Number</label>'+
-       '<input id="lp" class="in" inputmode="numeric" maxlength="10" placeholder="10 digit number">'+
-       '<button class="btn" data-a="login">Login karo</button>'+
-       '<div class="mute" style="margin-top:12px">Demo Login: <b>9811100001</b> ya <b>9811100007</b></div>';
-  } else {
-    h+='<label class="mute">Apni Photo Lagayein (Optional)</label>'+
-       (tempRegPhoto?'<img src="'+tempRegPhoto+'" class="img-prev">':'')+
-       '<input type="file" accept="image/*" class="in" data-img="reg">'+
-       '<label class="mute" for="rn">Poora Naam *</label>'+
-       '<input id="rn" class="in" placeholder="Jaise: Amit Kumar">'+
-       '<label class="mute" for="rp">Phone Number (Login ID) *</label>'+
-       '<input id="rp" class="in" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number">'+
-       '<label class="mute" for="rex">Kis Exam ki Taiyari kar rahe hain? *</label>'+
-       '<select id="rex" class="in">'+
-         '<option value="SSC (CGL/CHSL/GD)">SSC (CGL / CHSL / GD)</option>'+
-         '<option value="Railway (NTPC/Group D)">Railway (NTPC / Group D)</option>'+
-         '<option value="UPSC / State PCS">UPSC / State PCS</option>'+
-         '<option value="Banking (IBPS/SBI)">Banking (IBPS / SBI)</option>'+
-         '<option value="Police / Defence">Police / Defence</option>'+
-         '<option value="NEET / JEE / College">NEET / JEE / College</option>'+
-         '<option value="Other Exam">Other Exam</option>'+
-       '</select>'+
-       '<label class="mute" for="rad">Pata / Mohalla (Address) *</label>'+
-       '<input id="rad" class="in" placeholder="Jaise: Chandankiyari, Bokaro">'+
-       '<div class="bar row"><div><div class="big">₹'+REG+'</div><div class="mute">One-time registration fee</div></div><button class="btn" data-a="reg">Pay & Register</button></div>';
-  }
-  return h+'</div>';
-}
 
-function stu(){
-  var u=me();if(!u)return auth();
-  var h='<div class="card"><div class="row"><div style="display:flex;align-items:center;gap:10px">'+avatarHtml(u)+
-        '<div><div style="font-weight:800;font-size:17px">Namaste '+esc(u.n)+' 👋</div><div class="mute">🎯 '+esc(u.exam||'General')+' · 📍 '+esc(u.addr||'')+'</div></div></div>'+
-        '<button class="btn sm alt" data-a="out">Logout</button></div>'+
-        '<div class="bar row" style="margin-top:10px;padding-top:8px"><span class="mute">📶 Wi-Fi: <b>'+esc(cfg.wifi)+'</b></span><button class="btn sm alt" data-a="role" data-v="papers">📰 Newspapers</button></div></div>';
+  h+='<div class="hero-action"><span class="new-badge">LIVE MAP</span>'+
+     '<div><div style="font-weight:800;font-size:15px">Apni Seat & Shift Chunein</div><div class="mute">Animated AC cabin map dekhein aur book karein</div></div>'+
+     '<button class="black-pill" data-a="tab" data-v="seats">+ Book</button></div>';
 
-  if(notices.length){
-    h+='<div class="notice-banner" data-a="role" data-v="alerts"><span>📢 '+esc(notices[0].title)+' ('+esc(notices[0].date)+')</span><span>Sab dekhein →</span></div>';
-  }
-  h+='<div class="card"><div class="row"><div><div class="mute">Aapki Seat</div><div class="big">'+(u.s?"Cabin #"+u.s:"Abhi nahi")+'</div></div><div class="mute" style="text-align:right">'+(u.s?NAME[u.sh]+" shift":"Neeche naksha se seat chuno")+'</div></div></div>';
-  h+='<div class="card"><div class="row"><h2 style="margin:0">Monthly Fees</h2>'+(u.s?'<span class="pill'+(u.paid?"":" due")+'">'+(u.paid?"Paid":"Baaki hai")+'</span>':'')+'</div>';
-  if(u.s)h+='<div class="row" style="margin-top:8px"><div><div class="big">₹'+PRICE[u.sh]+'</div><div class="mute">'+(u.paid?"Agli date: 5 Jan":"Last date: 10 Dec")+'</div></div>'+(u.paid?'':'<button class="btn" data-a="pay">UPI se pay karo</button>')+'</div>';
-  else h+='<div class="mute" style="margin-top:6px">Seat book karne ke baad fees yahan dikhegi.</div>';
-  h+='</div><div class="card"><div class="row"><div><div class="mute">Aaj Padhai</div><div class="big" id="hrs">'+fmt(todayMin())+'</div><div class="mute">🔥 '+streak+' din ki streak</div></div><button class="btn'+(inAt?" alt":"")+'" data-a="io">'+(inAt?"Exit karo":"Entry (QR scan)")+'</button></div></div>';
-  h+='<div class="card"><h2>🏛️ Library Floor Plan (Seat Chuno)</h2>'+shiftBar()+plan(false)+legend(false);
-  if(pick)h+='<div class="bar row"><div><b>Cabin #'+pick+'</b> · '+NAME[view]+'<div class="mute">₹'+PRICE[view]+' per mahina</div></div><button class="btn" data-a="book">Seat book karo</button></div>';
-  return h+'</div>';
-}
+  h+='<div class="sec"><div class="sec-head"><b style="font-size:15px">🏆 Library Plans & Offers</b><span class="mute">Swipe →</span></div></div>';
+  h+=posterCarousel();
 
-function papersView(){
-  var cats=["All","Hindi","English","Magazines"];
-  var list=papers.filter(function(p){return paperFilter==="All"||p.lang===paperFilter});
-  var h='<div class="card"><h2>📰 Daily E-Newspapers (Hindi & English)</h2><div class="mute" style="margin-bottom:10px">Current affairs aur editorial padhne ke liye kisi bhi akhbar par click karein:</div>';
-  h+='<div class="shifts">'+cats.map(function(c){
-    return '<button data-a="pfilter" data-v="'+c+'" class="'+(paperFilter===c?"on":"")+'">'+(c==="All"?"Sabhi ("+papers.length+")":c)+'</button>';
-  }).join("")+'</div>';
-
-  h+='<div class="grid2">';
-  list.forEach(function(p){
-    h+='<div class="paper-card"><div><span class="pill '+(p.lang==="Hindi"?"due":"job")+'">'+esc(p.lang)+'</span>'+
-       '<div style="font-weight:800;font-size:14px;margin-top:6px">'+esc(p.name)+'</div>'+
-       '<div class="mute" style="font-size:11.5px">'+esc(p.tag)+'</div></div>'+
-       '<div class="acts" style="margin-top:4px"><a class="btn sm" href="'+esc(p.url)+'" target="_blank" rel="noopener">Padhein ↗</a>'+
-       (p.id>8?'<button class="btn sm danger" data-a="del_paper" data-v="'+p.id+'">✕</button>':'')+'</div></div>';
-  });
-  h+='</div></div>';
-
-  h+='<div class="card"><div class="row"><div><h2>⏱️ Focus Study Timer</h2><div class="mute">25 min padhai, 5 min break</div></div><div class="big" id="pomo">'+fmtPomo(pomoSec)+'</div></div>'+
-     '<div class="acts"><button class="btn sm" data-a="pomo_toggle">'+(pomoRun?'Pause':'Start Timer')+'</button><button class="btn sm alt" data-a="pomo_reset">Reset (25m)</button><button class="btn sm alt" data-a="pomo_50">50m Session</button></div></div>';
-
-  h+='<div class="card"><h2>✅ Aaj ka Study Target (To-Do)</h2>'+
-     '<div class="row" style="margin-bottom:8px"><input id="td_in" class="in" style="margin:0" placeholder="Jaise: Lucent GK 10 page padhna..."><button class="btn sm" data-a="add_todo">+ Add</button></div>';
-  todos.forEach(function(t){
-    h+='<div class="todo-item '+(t.done?'done':'')+'"><span data-a="tog_todo" data-v="'+t.id+'" style="cursor:pointer;flex:1">'+(t.done?'☑️ ':'⬜ ')+esc(t.txt)+'</span><button class="btn sm danger" data-a="del_todo" data-v="'+t.id+'">✕</button></div>';
-  });
-  h+='</div>';
-
-  h+='<div class="card"><h2>➕ Naya E-Paper / Study PDF Link Jodein</h2>'+
-     '<select id="pp_lang" class="in"><option value="Hindi">Hindi Newspaper</option><option value="English">English Newspaper</option><option value="Magazines">Magazine / PDF Notes</option></select>'+
-     '<input id="pp_name" class="in" placeholder="Newspaper ya Magazine ka naam">'+
-     '<input id="pp_tag" class="in" placeholder="Short detail (Jaise: Jharkhand/Bihar Edition)">'+
-     '<input id="pp_url" class="in" placeholder="Website Link (https://...)">'+
-     '<button class="btn sm" data-a="add_paper">List mein Jodein</button></div>';
+  h+='<div class="sec"><div class="sec-head"><b style="font-size:15px">✨ Free for you</b><span style="color:#ca8a04;font-weight:700;font-size:12px" data-a="tab" data-v="papers">View all ›</span></div>'+
+     '<div class="free-grid">'+
+       '<div class="free-card" data-a="tab" data-v="papers"><span class="free-tag">Free</span><span class="free-ico">📰</span><div class="free-t">Hindi E-Paper</div><div class="free-s">Jagran, Bhaskar</div></div>'+
+       '<div class="free-card" data-a="tab" data-v="papers"><span class="free-tag">Free</span><span class="free-ico">🗞️</span><div class="free-t">English Paper</div><div class="free-s">Hindu, Express</div></div>'+
+       '<div class="free-card" data-a="tab" data-v="papers"><span class="free-tag">Free</span><span class="free-ico">⏱️</span><div class="free-t">Focus Timer</div><div class="free-s">Pomodoro 25m</div></div>'+
+       '<div class="free-card" data-a="tab" data-v="papers"><span class="free-tag">Free</span><span class="free-ico">✅</span><div class="free-t">Study Target</div><div class="free-s">Daily To-Do</div></div>'+
+       '<div class="free-card" data-a="tab" data-v="alerts"><span class="free-tag">Auto Live</span><span class="free-ico">📢</span><div class="free-t">New Jobs</div><div class="free-s">Auto Updated</div></div>'+
+       '<div class="free-card" data-a="tab" data-v="alerts"><span class="free-tag">Auto Live</span><span class="free-ico">📅</span><div class="free-t">Exam Dates</div><div class="free-s">Admit Cards</div></div>'+
+     '</div>'+
+     '<div class="dark-bar">'+
+       '<div style="display:flex;align-items:center;gap:10px;min-width:0"><div class="dark-bar-ico">🔔</div>'+
+         '<div style="min-width:0"><div style="font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(topJob.title)+'</div>'+
+         '<div style="font-size:11.5px;color:#94a3b8">'+esc(topJob.date)+'</div></div></div>'+
+       '<button class="dark-btn" data-a="tab" data-v="alerts">Sab Dekhein</button>'+
+     '</div></div></div>';
   return h;
 }
 
-function alertsView(){
-  var h='<div class="card"><h2>🔔 Naya Job / Exam Alert Dalein (Owner)</h2>'+
-     '<label class="mute">Category</label>'+
-     '<select id="nt_type" class="in"><option value="New Job">New Job Vacancy</option><option value="Exam Date">Exam Date / Admit Card</option><option value="Library Notice">Library Notice</option></select>'+
-     '<label class="mute">Title (Exam ya Bharti ka naam)</label>'+
-     '<input id="nt_title" class="in" placeholder="Jaise: JSSC CGL / SSC GD Form">'+
-     '<label class="mute">Important Date (Last Date / Exam Date)</label>'+
-     '<input id="nt_date" class="in" placeholder="Jaise: Last Date: 30 Dec 2026">'+
-     '<label class="mute">Details / Jankari</label>'+
-     '<input id="nt_desc" class="in" placeholder="Qualification, website ya zaroori baat likhein">'+
-     '<button class="btn" data-a="add_notice">Sabhi Students ko Bhejein</button></div>';
+function seatsView(){
+  var u=me();
+  var h='<div class="sec anim-up"><div class="card"><div class="row" style="margin-bottom:8px"><h2 style="margin:0">💺 Live Seat Map ('+totalN()+' Cabins)</h2><span class="pill">₹'+getPrice(view)+'/mo</span></div>'+
+        shiftBar()+plan(false)+legend(false);
+  if(pick){
+    if(u)h+='<div class="row anim-pop" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><div><b>'+esc(sLabel(pick))+'</b> · '+NAME[view]+'</div><button class="btn gold" data-a="book">Confirm Seat</button></div>';
+    else h+='<div class="mute" style="margin-top:10px;color:var(--red);font-weight:700">Seat book karne ke liye pehle Student Login karein.</div>';
+  }
+  return h+'</div></div>';
+}
 
-  h+='<div class="card"><h2>Latest Jobs & Exam Dates ('+notices.length+')</h2>';
-  if(!notices.length) h+='<div class="mute">Abhi koi naya notification nahi hai.</div>';
-  notices.forEach(function(n){
-    h+='<div class="stu"><div class="row"><span class="pill '+(n.type==="Exam Date"?"due":"job")+'">'+esc(n.type)+'</span><button class="btn sm danger" data-a="del_notice" data-v="'+n.id+'">Hatao</button></div>'+
-       '<div style="font-weight:800;font-size:15.5px;margin-top:6px">'+esc(n.title)+'</div>'+
-       '<div style="color:var(--warn);font-weight:700;font-size:13px;margin:2px 0">📅 '+esc(n.date)+'</div>'+
-       '<div class="mute">'+esc(n.desc)+'</div></div>';
+function papersView(){
+  var cats=["All","Hindi","English"];
+  var list=papers.filter(function(p){return paperFilter==="All"||p.lang===paperFilter});
+  var h='<div class="sec anim-up"><div class="card"><h2 style="margin:0 0 8px">📰 Daily E-Newspapers</h2>'+
+        '<div class="shifts">'+cats.map(function(c){return '<button data-a="pfilter" data-v="'+c+'" class="'+(paperFilter===c?"on":"")+'">'+c+'</button>'}).join("")+'</div>'+
+        '<div class="grid2">';
+  list.forEach(function(p){
+    h+='<div style="border:1px solid var(--line);border-radius:12px;padding:10px"><span class="pill '+(p.lang==="Hindi"?"due":"")+'">'+esc(p.lang)+'</span>'+
+       '<div style="font-weight:800;margin-top:6px">'+esc(p.name)+'</div><div class="mute" style="margin-bottom:6px">'+esc(p.tag)+'</div>'+
+       '<a class="btn sm gold" href="'+esc(p.url)+'" target="_blank">Padhein ↗</a></div>';
   });
-  return h+'</div>';
+  h+='</div></div>';
+  h+='<div class="card"><div class="row"><div><h2 style="margin:0">⏱️ Study Timer</h2><div class="mute">25m Focus Session</div></div><div class="big" id="pomo">'+fmtPomo(pomoSec)+'</div></div>'+
+     '<div class="acts"><button class="btn sm gold" data-a="pomo_toggle">'+(pomoRun?"Pause":"Start")+'</button><button class="btn sm alt" data-a="pomo_reset">Reset</button></div></div>';
+  h+='<div class="card"><h2 style="margin:0 0 8px">✅ Daily Study Target</h2>'+
+     '<div class="row" style="margin-bottom:8px"><input id="td_in" class="in" style="margin:0" placeholder="Aaj ka topic likhein..."><button class="btn sm" data-a="add_todo">+ Add</button></div>';
+  todos.forEach(function(t){
+    h+='<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span data-a="tog_todo" data-v="'+t.id+'" style="cursor:pointer;'+(t.done?'text-decoration:line-through;color:var(--mute)':'')+'">'+(t.done?'☑️ ':'⬜ ')+esc(t.txt)+'</span><button class="btn sm danger" data-a="del_todo" data-v="'+t.id+'">✕</button></div>';
+  });
+  return h+'</div></div>';
+}
+
+function alertsView(){
+  var h='<div class="sec anim-up">';
+  h+='<div class="card"><div class="row" style="margin-bottom:8px"><div><h2 style="margin:0">⚡ Automatic Live Job & Exam Feed</h2><div class="mute">Internet se apne-aap update hota hai</div></div>'+
+     '<button class="btn sm gold" data-a="refresh_jobs">'+(feedLoading?'Loading...':'🔄 Refresh')+'</button></div>';
+
+  liveAutoJobs.forEach(function(j){
+    h+='<div class="stu"><div class="row"><span class="pill live">'+esc(j.type)+'</span><span class="mute">'+esc(j.date)+'</span></div>'+
+       '<div style="font-weight:800;font-size:14.5px;margin-top:5px">'+esc(j.title)+'</div>'+
+       '<div class="mute" style="margin:3px 0 7px">'+esc(j.desc)+'</div>'+
+       (j.url?'<a class="btn sm" href="'+esc(j.url)+'" target="_blank" rel="noopener">Official Notification / Apply ↗</a>':'')+
+    '</div>';
+  });
+  h+='</div>';
+
+  h+='<div class="card"><h2 style="margin:0 0 8px">📌 Library Local Notice (Optional)</h2>'+
+     '<input id="nt_title" class="in" placeholder="Library Notice (Jaise: Sunday Mock Test)">'+
+     '<input id="nt_date" class="in" placeholder="Date / Time">'+
+     '<input id="nt_desc" class="in" placeholder="Details">'+
+     '<button class="btn alt" style="width:100%" data-a="add_notice">+ Add Library Notice</button>';
+  notices.forEach(function(n){
+    h+='<div class="stu" style="margin-top:10px"><div class="row"><span class="pill">'+esc(n.type)+'</span><button class="btn sm danger" data-a="del_notice" data-v="'+n.id+'">Hatao</button></div>'+
+       '<div style="font-weight:800;margin-top:4px">'+esc(n.title)+'</div><div style="color:var(--red);font-weight:700;font-size:12px">📅 '+esc(n.date)+'</div><div class="mute">'+esc(n.desc)+'</div></div>';
+  });
+  return h+'</div></div>';
 }
 
 function editor(){
-  var o='<option value="">Seat nahi</option>',k,w;
-  for(k=1;k<=N;k++){w=who(k,ed.sh,ed.id);o+='<option value="'+k+'"'+(w?' disabled':'')+(ed.s===k?' selected':'')+'>Cabin #'+k+(w?' (booked)':'')+'</option>'}
-  return '<div class="card" id="ed"><h2>'+(ed.id?'Student Edit Karein':'Naya Student Jodein')+'</h2>'+
-    '<label class="mute">Student Photo</label>'+
-    (ed.photo?'<img src="'+ed.photo+'" class="img-prev">':'')+
-    '<input type="file" accept="image/*" class="in" data-img="ed">'+
-    '<label class="mute">Naam</label><input class="in" data-f="n" value="'+esc(ed.n)+'">'+
-    '<label class="mute">Phone</label><input class="in" data-f="ph" inputmode="numeric" maxlength="10" value="'+esc(ed.ph)+'">'+
-    '<label class="mute">Target Exam</label><input class="in" data-f="exam" placeholder="SSC, UPSC, Railway..." value="'+esc(ed.exam||'')+'">'+
-    '<label class="mute">Address</label><input class="in" data-f="addr" placeholder="Pata" value="'+esc(ed.addr||'')+'">'+
-    '<label class="mute">Shift</label><select class="in" data-f="sh">'+SH.map(function(s){return '<option value="'+s[0]+'"'+(ed.sh===s[0]?' selected':'')+'>'+s[1]+' ₹'+PRICE[s[0]]+'</option>'}).join("")+'</select>'+
-    '<label class="mute">Seat</label><select class="in" data-f="s">'+o+'</select>'+
-    '<label class="chk"><input type="checkbox" data-f="paid"'+(ed.paid?' checked':'')+'> Fees Paid</label>'+
-    '<div class="acts"><button class="btn" data-a="esave">Save</button><button class="btn alt" data-a="ecancel">Cancel</button></div></div>';
+  var total=totalN(),o='<option value="">Seat nahi</option>',k,w;
+  for(k=1;k<=total;k++){w=who(k,ed.sh,ed.id);o+='<option value="'+k+'"'+(w?' disabled':'')+(ed.s===k?' selected':'')+'>'+esc(sLabel(k))+(w?' (booked)':'')+'</option>'}
+  return '<div class="card anim-pop" id="ed"><h2>'+(ed.id?'Student Edit':'Naya Student')+'</h2>'+
+    (ed.photo?'<img src="'+ed.photo+'" class="img-prev">':'')+'<input type="file" accept="image/*" class="in" data-img="ed">'+
+    '<input class="in" data-f="n" placeholder="Naam" value="'+esc(ed.n)+'">'+
+    '<input class="in" data-f="ph" inputmode="numeric" maxlength="10" placeholder="Phone" value="'+esc(ed.ph)+'">'+
+    '<input class="in" data-f="exam" placeholder="Target Exam" value="'+esc(ed.exam||'')+'">'+
+    '<input class="in" data-f="addr" placeholder="Address" value="'+esc(ed.addr||'')+'">'+
+    '<select class="in" data-f="sh">'+SH.map(function(s){return '<option value="'+s[0]+'"'+(ed.sh===s[0]?' selected':'')+'>'+s[1]+' ₹'+getPrice(s[0])+'</option>'}).join("")+'</select>'+
+    '<select class="in" data-f="s">'+o+'</select>'+
+    '<label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" data-f="paid"'+(ed.paid?' checked':'')+'> Fees Paid</label>'+
+    '<div class="acts"><button class="btn gold" data-a="esave">Save</button><button class="btn alt" data-a="ecancel">Cancel</button></div></div>';
 }
 
-function own(){
-  var n=0,k,due=0,got=0;
-  for(k=1;k<=N;k++)if(who(k,view))n++;
-  students.forEach(function(s){if(s.nw)got+=REG;if(s.s){if(s.paid)got+=PRICE[s.sh];else due++}});
+function ownerView(){
+  var total=totalN(),n=0,k,due=0,got=0;
+  for(k=1;k<=total;k++)if(who(k,view))n++;
+  students.forEach(function(s){if(s.nw)got+=(+cfg.regFee||100);if(s.s){if(s.paid)got+=getPrice(s.sh);else due++}});
+  var h='<div class="sec anim-up"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">'+
+        '<div class="card" style="margin:0;padding:10px"><div class="mute">Seats Bhari</div><div class="big">'+n+'/'+total+'</div></div>'+
+        '<div class="card" style="margin:0;padding:10px"><div class="mute">Fees Baaki</div><div class="big">'+due+'</div></div>'+
+        '<div class="card" style="margin:0;padding:10px"><div class="mute">Collection</div><div class="big">₹'+got+'</div></div></div>';
 
-  var h='<div class="stats"><div class="card"><div class="mute">Cabins Bhari</div><div class="big">'+n+'/'+N+'</div></div><div class="card"><div class="mute">Fees Baaki</div><div class="big">'+due+'</div></div><div class="card"><div class="mute">Collection</div><div class="big">₹'+got.toLocaleString("en-IN")+'</div></div></div>';
+  h+='<div class="card"><h2 style="margin:0 0 8px">⚙️ Library Seats, Fees, UPI & Branding</h2>'+
+     '<div class="grid2"><div><label class="mute">Total Seats (6-120)</label><input id="cfg_seats" type="number" class="in" value="'+total+'"></div>'+
+     '<div><label class="mute">Seat Prefix</label><input id="cfg_slabel" class="in" value="'+esc(cfg.seatLabel)+'"></div></div>'+
+     '<div class="grid2"><div><label class="mute">Subah ₹</label><input id="cfg_pm" type="number" class="in" value="'+cfg.pMorning+'"></div>'+
+     '<div><label class="mute">Dopahar ₹</label><input id="cfg_pa" type="number" class="in" value="'+cfg.pAfternoon+'"></div>'+
+     '<div><label class="mute">Shaam ₹</label><input id="cfg_pe" type="number" class="in" value="'+cfg.pEvening+'"></div>'+
+     '<div><label class="mute">Full Day ₹</label><input id="cfg_pf" type="number" class="in" value="'+cfg.pFull+'"></div></div>'+
+     '<div class="grid2"><div><label class="mute">Registration Fee ₹</label><input id="cfg_reg" type="number" class="in" value="'+cfg.regFee+'"></div>'+
+     '<div><label class="mute">Helpline Number</label><input id="cfg_phone" class="in" value="'+esc(cfg.ownerPhone)+'"></div></div>'+
+     '<label class="mute">💳 Owner UPI ID (Direct Payment ke liye)</label><input id="cfg_upi" class="in" placeholder="jaise: 9811100000@ybl" value="'+esc(cfg.upiId)+'">'+
+     '<label class="mute">Library Hall Photo</label><input type="file" accept="image/*" class="in" data-img="banner">'+
+     '<label class="mute">Library Logo</label><input type="file" accept="image/*" class="in" data-img="logo">'+
+     '<label class="mute">Library Naam</label><input id="cfg_name" class="in" value="'+esc(cfg.libName)+'">'+
+     '<label class="mute">Tagline</label><input id="cfg_tag" class="in" value="'+esc(cfg.tagline)+'">'+
+     '<label class="mute">Wi-Fi Password</label><input id="cfg_wifi" class="in" value="'+esc(cfg.wifi)+'">'+
+     '<button class="btn gold" style="width:100%" data-a="save_cfg">Settings Save Karein</button></div>';
 
-  h+='<div class="card"><h2>🏛️ Library Photos, Logo & Branding</h2>'+
-     '<label class="mute">1. Library Hall ki Photo / Cover Banner Lagayein</label>'+
-     (cfg.banner?'<img src="'+cfg.banner+'" class="banner-prev">':'')+
-     '<input type="file" accept="image/*" class="in" data-img="banner">'+
-     '<label class="mute">2. Library ka Official Logo Lagayein</label>'+
-     '<input type="file" accept="image/*" class="in" data-img="logo">'+
-     '<label class="mute">Library ka Naam</label>'+
-     '<input id="cfg_name" class="in" value="'+esc(cfg.libName)+'">'+
-     '<label class="mute">Tagline / Facilities</label>'+
-     '<input id="cfg_tag" class="in" value="'+esc(cfg.tagline)+'">'+
-     '<label class="mute">Wi-Fi Name & Password</label>'+
-     '<input id="cfg_wifi" class="in" value="'+esc(cfg.wifi)+'">'+
-     '<div class="acts"><button class="btn sm" data-a="save_cfg">Settings Save Karein</button>'+
-     (cfg.logo?'<button class="btn sm danger" data-a="rm_logo">Logo Hatayein</button>':'')+
-     (cfg.banner?'<button class="btn sm danger" data-a="rm_banner">Hall Photo Hatayein</button>':'')+'</div></div>';
-
-  h+='<div class="card"><h2>Live Graphic Floor Plan</h2>'+shiftBar()+plan(true)+legend(true);
-  if(info){var w=who(info,view);h+='<div class="bar">'+(w?'<b>Cabin #'+info+'</b> · '+esc(w.n)+' ('+esc(w.exam||'')+') · '+NAME[w.sh]+' · '+(w.paid?"Fees paid":"Fees baaki"):'<b>Cabin #'+info+'</b> · is shift mein khali')+'</div>'}
-  h+='</div>'+(ed?editor():'')+'<div class="card"><div class="row"><h2 style="margin:0">Students ('+students.length+')</h2><div class="acts" style="margin:0"><button class="btn sm" data-a="add">+ Jodo</button>'+(due?'<button class="btn sm alt" data-a="remindall">Reminder</button>':'')+'</div></div>';
+  h+='<div class="card"><h2 style="margin:0 0 8px">Live Floor Plan ('+total+' Seats)</h2>'+shiftBar()+plan(true)+legend(true);
+  if(info){var w=who(info,view);h+='<div style="margin-top:8px;font-weight:700">'+(w?esc(sLabel(info))+' · '+esc(w.n)+' ('+NAME[w.sh]+')':esc(sLabel(info))+' · Khali')+'</div>'}
+  h+='</div>'+(ed?editor():'')+'<div class="card"><div class="row" style="margin-bottom:8px"><h2 style="margin:0">Students ('+students.length+')</h2><button class="btn sm gold" data-a="add">+ Add Student</button></div>';
   students.forEach(function(s){
-    h+='<div class="stu"><div class="row"><div style="display:flex;align-items:center;gap:10px">'+avatarHtml(s)+
-       '<div><b>'+esc(s.n)+'</b> <span class="mute">('+esc(s.exam||'Exam N/A')+')</span>'+
-       '<div class="mute">📞 '+esc(s.ph)+' · 📍 '+esc(s.addr||'Address N/A')+'</div>'+
-       '<div class="mute">'+(s.s?'Cabin #'+s.s+' · '+NAME[s.sh]+' · ₹'+PRICE[s.sh]:'Seat nahi chuni')+'</div></div></div>'+
-       (s.s?'<span class="pill'+(s.paid?"":" due")+'">'+(s.paid?"Paid":"Baaki")+'</span>':'')+'</div>'+
-       '<div class="acts">'+
-       (rm===s.id?'<span class="mute" style="color:var(--warn);font-weight:700">Pakka hata dein?</span><button class="btn sm danger" data-a="rmok" data-v="'+s.id+'">Haan, Hatao</button><button class="btn sm alt" data-a="rmno">Nahi</button>':
-       '<button class="btn sm alt" data-a="edit" data-v="'+s.id+'">Edit</button>'+
-       '<button class="btn sm danger" data-a="rm" data-v="'+s.id+'">Hatao</button>'+
-       (s.s&&!s.paid?'<button class="btn sm" data-a="collect" data-v="'+s.id+'">Fees Mili</button>':''))+
-       '</div></div>';
+    h+='<div class="stu"><div class="row"><div style="display:flex;align-items:center;gap:8px">'+avatarHtml(s)+
+       '<div><b>'+esc(s.n)+'</b> <span class="mute">('+esc(s.exam||'')+')</span><div class="mute">📞 '+esc(s.ph)+' · '+(s.s?esc(sLabel(s.s))+' ('+NAME[s.sh]+')':'No Seat')+'</div></div></div>'+
+       (s.s?'<span class="pill '+(s.paid?"":"due")+'">'+(s.paid?"Paid":"Due")+'</span>':'')+'</div>'+
+       '<div class="acts">'+(rm===s.id?'<button class="btn sm danger" data-a="rmok" data-v="'+s.id+'">Pakka Hatao</button><button class="btn sm alt" data-a="rmno">Cancel</button>':
+       '<button class="btn sm alt" data-a="edit" data-v="'+s.id+'">Edit</button><button class="btn sm danger" data-a="rm" data-v="'+s.id+'">Hatao</button>'+(s.s&&!s.paid?'<button class="btn sm gold" data-a="collect" data-v="'+s.id+'">Fees Mili</button>':''))+'</div></div>';
   });
-  return h+'</div>';
+  return h+'</div></div>';
+}
+
+function bottomNav(){
+  return '<nav class="bnav">'+
+    '<button class="'+(tab==="home"?"on":"")+'" data-a="tab" data-v="home"><span class="new-pill">PRO</span><span class="bnav-ico">🏠</span><span>Home</span></button>'+
+    '<button class="'+(tab==="seats"?"on":"")+'" data-a="tab" data-v="seats"><span class="bnav-ico">💺</span><span>Seats</span></button>'+
+    '<button class="'+(tab==="papers"?"on":"")+'" data-a="tab" data-v="papers"><span class="bnav-center">📰</span><span>E-Paper</span></button>'+
+    '<button class="'+(tab==="alerts"?"on":"")+'" data-a="tab" data-v="alerts"><span class="bnav-ico">📢</span><span>Jobs</span></button>'+
+    '<button class="'+(tab==="owner"?"on":"")+'" data-a="tab" data-v="owner"><span class="bnav-ico">👨‍💼</span><span>Owner</span></button>'+
+  '</nav>';
 }
 
 function render(){
-  var body=role==="student"?stu():(role==="papers"?papersView():(role==="alerts"?alertsView():own()));
-  app.innerHTML=brandHeader()+topNav()+body;
+  if(!uid && !isOwner){app.innerHTML=authScreen();return}
+  var body=tab==="home"?homeView():(tab==="seats"?seatsView():(tab==="papers"?papersView():(tab==="alerts"?alertsView():ownerView())));
+  app.innerHTML='<div class="main-wrap">'+topHeader()+body+'</div>'+bottomNav()+renderPayModal();
 }
 function val(id){var el=document.getElementById(id);return el?el.value.trim():""}
-function phOk(p){if(!/^\d{10}$/.test(p)){toast("10 digit ka sahi phone number likho");return false}return true}
+function phOk(p){if(!/^\d{10}$/.test(p)){toast("10 digit ka sahi mobile number likho");return false}return true}
+
+app.addEventListener("input",function(e){
+  if(e.target.id==="auth_ph"){
+    authPhone=e.target.value.replace(/\D/g,"").slice(0,10);e.target.value=authPhone;
+    var btn=document.getElementById("cont_btn");
+    if(btn){if(authPhone.length===10)btn.classList.add("ready");else btn.classList.remove("ready")}
+    return;
+  }
+  var f=e.target.dataset.f;if(!f||!ed||e.target.tagName==="SELECT")return;
+  ed[f]=e.target.type==="checkbox"?e.target.checked:e.target.value;
+});
 
 app.addEventListener("change",function(e){
   var imgType=e.target.dataset.img;
   if(imgType && e.target.files && e.target.files[0]){
-    var maxW=imgType==="banner"?650:220;
-    readImage(e.target.files[0],maxW,function(dataUrl){
-      if(imgType==="logo"){cfg.logo=dataUrl;save();toast("Library Logo lag gaya!");render()}
-      else if(imgType==="banner"){cfg.banner=dataUrl;save();toast("Library Hall Photo lag gayi!");render()}
+    readImage(e.target.files[0],imgType==="banner"?500:200,function(dataUrl){
+      if(imgType==="logo"){cfg.logo=dataUrl;save();toast("Logo lag gaya!");render()}
+      else if(imgType==="banner"){cfg.banner=dataUrl;save();toast("Hall Photo lag gayi!");render()}
       else if(imgType==="reg"){tempRegPhoto=dataUrl;render()}
       else if(imgType==="ed" && ed){ed.photo=dataUrl;render()}
     });
@@ -493,108 +683,84 @@ app.addEventListener("change",function(e){
   if(f==="sh"){ed.sh=e.target.value;if(ed.s&&who(ed.s,ed.sh,ed.id))ed.s=null;render()}
 });
 
+var pendingReg=null;
+
 app.addEventListener("click",function(e){
   var b=e.target.closest("[data-a]");if(!b)return;
-  var a=b.dataset.a,v=b.dataset.v,u=me(),t,n,p,ex,ad;
-  if(a==="install_pwa" && deferredPrompt){
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function(){deferredPrompt=null;render()});
-    return;
+  var a=b.dataset.a,v=b.dataset.v,u=me(),t,n,p;
+  if(a==="install_pwa" && deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;render()});return}
+  if(a==="auth_next"){
+    p=authPhone.replace(/\D/g,"");if(!phOk(p))return;
+    t=students.find(function(x){return x.ph===p});
+    if(t){uid=t.id;tab="home";toast("Swagat hai "+t.n+" 👋")}
+    else{authStep="details"}
   }
-  if(a==="role"){role=v;pick=null;info=null;ed=null;rm=null}
+  else if(a==="auth_back"){authStep="phone";tempRegPhoto=""}
+  else if(a==="open_reg_pay"){
+    n=val("rn");p=authPhone.replace(/\D/g,"");
+    if(!n){toast("Apna poora naam likho");return}
+    if(!val("rad")){toast("Apna pata likho");return}
+    pendingReg={id:Date.now(),n:n,ph:p,exam:val("rex"),addr:val("rad"),photo:tempRegPhoto,s:null,sh:null,paid:false,nw:true};
+    payModal={type:"reg",amt:+cfg.regFee||100,title:"Registration Fee Payment",note:"New Student: "+n};
+  }
+  else if(a==="open_fee_pay" && u){
+    payModal={type:"fee",amt:getPrice(u.sh),title:"Monthly Library Fee",note:u.n+" · "+sLabel(u.s)+" ("+NAME[u.sh]+")"};
+  }
+  else if(a==="close_pay"){payModal=null;pendingReg=null}
+  else if(a==="confirm_pay"){
+    if(payModal.type==="reg" && pendingReg){
+      students.push(pendingReg);uid=pendingReg.id;pendingReg=null;authStep="phone";tempRegPhoto="";tab="home";
+      save();payModal=null;fireConfetti();toast("🎉 Payment Verified! Registration Safal!");
+    } else if(payModal.type==="fee" && u){
+      u.paid=true;save();payModal=null;fireConfetti();toast("🎉 Monthly Fee Paid! Thank You!");
+    }
+  }
+  else if(a==="wa_receipt" && u){
+    var msg="✅ *FEE PAYMENT RECEIPT*\n🏛️ *"+cfg.libName+"*\n👤 Student: "+u.n+"\n💺 Seat: "+sLabel(u.s)+" ("+NAME[u.sh]+")\n💰 Amount Paid: ₹"+getPrice(u.sh)+"\n📅 Status: PAID";
+    window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+  }
+  else if(a==="owner_enter"){isOwner=true;tab="owner"}
+  else if(a==="out"){uid=null;isOwner=false;authStep="phone";authPhone="";pick=null;inAt=null}
+  else if(a==="tab"){tab=v;pick=null;info=null;ed=null;rm=null;window.scrollTo(0,0)}
   else if(a==="shift"){view=v;pick=null;info=null}
   else if(a==="pfilter"){paperFilter=v}
-  else if(a==="am"){am=v;tempRegPhoto=""}
-  else if(a==="login"){
-    p=val("lp");if(!phOk(p))return;
-    t=students.find(function(x){return x.ph===p});
-    if(!t){toast("Ye number registered nahi hai. Pehle registration karein.");return}
-    uid=t.id;toast("Namaste "+t.n);
-  }
-  else if(a==="reg"){
-    n=val("rn");p=val("rp");ex=val("rex");ad=val("rad");
-    if(!n){toast("Apna naam likho");return}
-    if(!phOk(p))return;
-    if(!ad){toast("Apna pata (address) likho");return}
-    if(students.some(function(x){return x.ph===p})){toast("Ye number pehle se registered hai. Login karein.");return}
-    t={id:Date.now(),n:n,ph:p,exam:ex,addr:ad,photo:tempRegPhoto,s:null,sh:null,paid:false,nw:true};
-    students.push(t);uid=t.id;tempRegPhoto="";save();toast("₹"+REG+" pay hua. Registration safal!");
-  }
-  else if(a==="out"){uid=null;pick=null;inAt=null;am="login"}
-  else if(a==="seat"){
-    n=+v;
-    if(role==="owner"){info=n}
-    else{t=who(n,view);if(t){toast(t.id===uid?"Ye aapki seat hai":"Ye seat booked hai");return}pick=n}
-  }
-  else if(a==="book"){if(!u.s||u.sh!==view)u.paid=false;u.s=pick;u.sh=view;pick=null;save();toast("Cabin #"+u.s+" book ho gayi")}
-  else if(a==="pay"){u.paid=true;save();toast("₹"+PRICE[u.sh]+" UPI se pay hua")}
-  else if(a==="io"){if(inAt){baseMin=todayMin();inAt=null;toast("Exit ho gaya. Aaj "+fmt(baseMin)+" padhai.")}else{inAt=Date.now();toast("Entry ho gayi. Happy studying!")}}
+  else if(a==="refresh_jobs"){fetchAutoJobs();toast("Live jobs update ho rahi hain...")}
+  else if(a==="seat"){n=+v;if(tab==="owner"){info=n}else{t=who(n,view);if(t){toast(t.id===uid?"Ye aapki seat hai":"Seat booked hai");return}pick=n}}
+  else if(a==="book"){if(!u.s||u.sh!==view)u.paid=false;u.s=pick;u.sh=view;pick=null;save();fireConfetti();toast("🎉 "+sLabel(u.s)+" book ho gayi!");tab="home"}
+  else if(a==="io"){if(inAt){baseMin=todayMin();inAt=null;toast("Check-out ho gaya")}else{inAt=Date.now();toast("✅ Check-in ho gaya! Happy Studying!")}}
   else if(a==="add"){ed={id:null,n:"",ph:"",exam:"",addr:"",photo:"",sh:"morning",s:null,paid:false}}
   else if(a==="edit"){t=students.find(function(x){return x.id===+v});ed={id:t.id,n:t.n,ph:t.ph,exam:t.exam||"",addr:t.addr||"",photo:t.photo||"",sh:t.sh||"morning",s:t.s,paid:t.paid}}
   else if(a==="ecancel"){ed=null}
-  else if(a==="esave"){
-    n=ed.n.trim();p=String(ed.ph).trim();
-    if(!n){toast("Naam likho");return}
-    if(!phOk(p))return;
-    if(students.some(function(x){return x.ph===p&&x.id!==ed.id})){toast("Ye number pehle se registered hai");return}
-    t={n:n,ph:p,exam:ed.exam.trim(),addr:ed.addr.trim(),photo:ed.photo||"",s:ed.s,sh:ed.s?ed.sh:null,paid:ed.s?!!ed.paid:false};
-    if(ed.id)Object.assign(students.find(function(x){return x.id===ed.id}),t);
-    else{t.id=Date.now();t.nw=false;students.push(t)}
-    ed=null;save();toast("Details save ho gayi");
-  }
-  else if(a==="rm"){rm=+v}
-  else if(a==="rmno"){rm=null}
-  else if(a==="rmok"){
-    students=students.filter(function(x){return x.id!==+v});
-    if(uid===+v)uid=null;rm=null;save();toast("Student ko library se hata diya gaya");
-  }
-  else if(a==="collect"){t=students.find(function(x){return x.id===+v});t.paid=true;save();toast(t.n+" ki fees jama ho gayi")}
-  else if(a==="remindall"){toast(students.filter(function(x){return x.s&&!x.paid}).length+" students ko fees reminder bheja gaya")}
+  else if(a==="esave"){n=ed.n.trim();p=String(ed.ph).trim();if(!n||!phOk(p))return;t={n:n,ph:p,exam:ed.exam.trim(),addr:ed.addr.trim(),photo:ed.photo||"",s:ed.s,sh:ed.s?ed.sh:null,paid:ed.s?!!ed.paid:false};
+    if(ed.id)Object.assign(students.find(function(x){return x.id===ed.id}),t);else{t.id=Date.now();t.nw=false;students.push(t)}ed=null;save();toast("Saved!")}
+  else if(a==="rm"){rm=+v}else if(a==="rmno"){rm=null}
+  else if(a==="rmok"){students=students.filter(function(x){return x.id!==+v});if(uid===+v)uid=null;rm=null;save();toast("Student hata diya gaya")}
+  else if(a==="collect"){t=students.find(function(x){return x.id===+v});t.paid=true;save();fireConfetti();toast("Fees jama ho gayi")}
   else if(a==="save_cfg"){
-    cfg.libName=val("cfg_name")||"Self Study Library";
-    cfg.tagline=val("cfg_tag");
-    cfg.wifi=val("cfg_wifi");
-    save();toast("Library settings update ho gayi!");
+    var sc=parseInt(val("cfg_seats"),10);cfg.totalSeats=(sc>=6&&sc<=120)?sc:30;
+    cfg.seatLabel=document.getElementById("cfg_slabel").value||"Cabin #";
+    cfg.pMorning=+val("cfg_pm")||500;cfg.pAfternoon=+val("cfg_pa")||500;cfg.pEvening=+val("cfg_pe")||500;cfg.pFull=+val("cfg_pf")||600;
+    cfg.regFee=+val("cfg_reg")||100;cfg.ownerPhone=val("cfg_phone")||"+91 9811100000";
+    cfg.upiId=val("cfg_upi")||"library@upi";
+    cfg.libName=val("cfg_name")||"Self Study Library";cfg.tagline=val("cfg_tag");cfg.wifi=val("cfg_wifi");
+    save();toast("Settings Update ho gayi!");
   }
-  else if(a==="rm_logo"){cfg.logo="";save();toast("Logo hata diya gaya")}
-  else if(a==="rm_banner"){cfg.banner="";save();toast("Hall photo hata di gayi")}
-  else if(a==="add_notice"){
-    var tp=val("nt_type"),tl=val("nt_title"),dt=val("nt_date"),ds=val("nt_desc");
-    if(!tl||!dt){toast("Title aur Date likhna zaroori hai");return}
-    notices.unshift({id:Date.now(),type:tp,title:tl,date:dt,desc:ds});
-    save();toast("Naya alert sabhi students ko dikhne laga hai!");
-  }
-  else if(a==="del_notice"){notices=notices.filter(function(x){return x.id!==+v});save();toast("Notification hata diya gaya")}
-  else if(a==="add_paper"){
-    var pl=val("pp_lang"),pn=val("pp_name"),pt=val("pp_tag"),pu=val("pp_url");
-    if(!pn||!pu){toast("Newspaper ka naam aur link likho");return}
-    if(!/^https?:\/\//i.test(pu))pu="https://"+pu;
-    papers.push({id:Date.now(),lang:pl,name:pn,tag:pt||"Daily E-Paper",url:pu});
-    save();toast("Naya E-Paper joda gaya!");
-  }
-  else if(a==="del_paper"){papers=papers.filter(function(x){return x.id!==+v});save();toast("Hata diya gaya")}
-  else if(a==="pomo_toggle"){pomoRun=!pomoRun}
-  else if(a==="pomo_reset"){pomoRun=false;pomoSec=25*60}
-  else if(a==="pomo_50"){pomoRun=false;pomoSec=50*60}
-  else if(a==="add_todo"){
-    var tx=val("td_in");if(!tx)return;
-    todos.push({id:Date.now(),txt:tx,done:false});save();
-  }
+  else if(a==="add_notice"){var tl=val("nt_title"),dt=val("nt_date");if(!tl||!dt){toast("Title aur Date likho");return}notices.unshift({id:Date.now(),type:"Library Notice",title:tl,date:dt,desc:val("nt_desc")});save();toast("Notice Added!")}
+  else if(a==="del_notice"){notices=notices.filter(function(x){return x.id!==+v});save();toast("Notice hataya gaya")}
+  else if(a==="pomo_toggle"){pomoRun=!pomoRun}else if(a==="pomo_reset"){pomoRun=false;pomoSec=25*60}
+  else if(a==="add_todo"){var tx=val("td_in");if(tx){todos.push({id:Date.now(),txt:tx,done:false});save()}}
   else if(a==="tog_todo"){var td=todos.find(function(x){return x.id===+v});if(td)td.done=!td.done;save()}
   else if(a==="del_todo"){todos=todos.filter(function(x){return x.id!==+v});save()}
   render();
   if(a==="edit"||a==="add"){var el=document.getElementById("ed");if(el)el.scrollIntoView({block:"center"})}
 });
 
-app.addEventListener("input",function(e){var f=e.target.dataset.f;if(!f||!ed||e.target.tagName==="SELECT")return;ed[f]=e.target.type==="checkbox"?e.target.checked:e.target.value});
-
 setInterval(function(){
   var el=document.getElementById("hrs");if(el&&inAt)el.textContent=fmt(todayMin());
-  if(pomoRun){
-    if(pomoSec>0){pomoSec--;var pel=document.getElementById("pomo");if(pel)pel.textContent=fmtPomo(pomoSec)}
-    else{pomoRun=false;toast("⏰ Focus session poora hua! Thoda break lein.");render()}
-  }
+  if(pomoRun){if(pomoSec>0){pomoSec--;var pel=document.getElementById("pomo");if(pel)pel.textContent=fmtPomo(pomoSec)}else{pomoRun=false;toast("Focus session complete!");render()}}
 },1000);
+
+fetchAutoJobs();
 render();
 </script>
 </body>
